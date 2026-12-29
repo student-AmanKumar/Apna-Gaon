@@ -792,6 +792,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 11px;
+ 
 }
 
 .subcategory-card {
@@ -807,10 +808,12 @@ a {
 background: #F4FBFE;
   border: 1px solid var(--border);
   border-radius: 15px;
+  
 
   text-align: left;
 
-  box-shadow: 0 3px 12px rgba(25,75,48,0.045);
+  box-shadow: 0 3px 12px  #F4FBFE;
+  border:5px solid white;
 
   transition:
     transform 0.25s,
