@@ -2023,4 +2023,44 @@ header,
 }
 
 
-/* update subcategory,proviser style */
+
+/* update forn close btn */
+/* REGISTRATION PAGE BACK BUTTON */
+
+.registration-header {
+  display: flex;
+  justify-content:center;
+  align-items: center;
+  width: 100%;
+  padding: 10px 0 15px;
+}
+
+.registration-back-btn {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  margin-right: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #dce9e2;
+  border-radius: 50%;
+
+  background: #eaf4ee;
+  color: #294c36;
+
+  font-size: 17px;
+  cursor: pointer;
+
+  box-shadow: 0 5px 15px rgba(135, 206, 235, 0.25);
+  transition: 0.25s ease;
+}
+
+.registration-back-btn:active {
+  transform: scale(0.92);
+}
+#registrationScreen .inner-header .back-button {
+  display: none !important;
+}

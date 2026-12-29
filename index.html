@@ -333,7 +333,7 @@
 
 <section class="app-screen" id="registrationScreen">
 
-  <header class="inner-header">
+  <!-- <header class="inner-header">
 
     <button class="back-button icon-btn" aria-label="Go back">
       <i class="fa-solid fa-arrow-left"></i>
@@ -344,16 +344,27 @@
       <h2>अपनी सेवा जोड़ें</h2>
     </div>
 
-  </header>
+  </header> -->
 
 
   <div class="page-intro">
-    <h3>Register Your Service</h3>
-    <p>
+    <h3 style="margin-left: 70px;">Register Your Service</h3>
+    <p style="margin-left: 35px;">
       अपनी सही जानकारी भरें ताकि गाँव के लोग
       आपसे संपर्क कर सकें।
     </p>
   </div>
+
+<div class="registration-header">
+  <button
+    type="button"
+    class="registration-back-btn"
+    onclick="showScreen('homeScreen')"
+    aria-label="Go to Home"
+  >
+    <i class="fa-solid fa-arrow-left"></i>
+  </button>
+</div>
 
 
   <form id="registrationForm">
