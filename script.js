@@ -41,7 +41,7 @@ const villageData = {
         {
           id: "seeds",
           name: "Engineer ",
-          image: "construction/1.jpeg",
+          image: "Construction/1.jpeg",
           providers: [
             {
               id: "p101",
@@ -84,7 +84,7 @@ const villageData = {
         {
           id: "tractor",
           name: "Bricks",
-          image: "construction/3.jpeg",
+          image: "Construction/3.jpeg",
           providers: []
         },
         // add more subcategories as needed
