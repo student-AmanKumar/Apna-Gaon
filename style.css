@@ -703,7 +703,7 @@ a {
   align-items: center;
   justify-content: center;
 
-  border-radius: 50%;
+  border-radius: 30%;
   border: 1px solid rgba(216, 211, 211, 0.45);
 
   background:#E4F5EC;
