@@ -1,0 +1,937 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf8f2">
+
+  <title>अपना गाँव | भमौरी खुर्द</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- =====================================
+     SPLASH SCREEN
+===================================== -->
+
+<div id="splashScreen">
+  <div class="splash-logo">
+    <i class="fa-solid fa-house-chimney"></i>
+  </div>
+
+  <h1>अपना गाँव</h1>
+  <p>अपने गाँव का अपना ऐप</p>
+
+  <div class="splash-features">
+    <span>सेवाएं</span>
+    <span>जानकारी</span>
+    <span>समाचार</span>
+  </div>
+
+  <small>आत्मनिर्भर गाँव • डिजिटल गाँव</small>
+</div>
+
+
+<!-- =====================================
+     NOTIFICATION PERMISSION
+===================================== -->
+
+<div class="permission-overlay" id="notificationPermission">
+
+  <div class="permission-box">
+    <div class="permission-icon">
+      <i class="fa-solid fa-bell"></i>
+    </div>
+
+    <h2>Stay Connected</h2>
+
+    <p>
+      गाँव से जुड़ी नई जानकारियों और updates
+      के लिए notifications allow करें।
+    </p>
+
+    <button id="allowNotifications" class="primary-btn">
+      Allow Notifications
+    </button>
+
+    <button id="laterNotifications" class="text-btn">
+      Maybe Later
+    </button>
+  </div>
+
+</div>
+
+
+<!-- =====================================
+     APP WRAPPER
+===================================== -->
+
+<div id="app">
+
+
+<!-- =====================================
+     HOME SCREEN
+===================================== -->
+
+<section class="app-screen active" id="homeScreen">
+
+  <header class="app-header">
+
+    <button class="icon-btn" id="openMenu" aria-label="Open menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="header-village">
+      <!-- <span>WELCOME TO</span> -->
+      <h2>अपना गाँव</h2>
+      <button id="openLocation">
+        <i class="fa-solid fa-location-dot"></i>
+        <span id="headerLocation">भमौरी खुर्द</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </div>
+
+    <button class="icon-btn" id="openNotifications" aria-label="Notifications">
+      <i class="fa-regular fa-bell"></i>
+    </button>
+
+  </header>
+
+    <!-- HOME SEARCH -->
+
+  <div class="search-box home-search-box">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+      type="search"
+      id="homeSearch"
+      placeholder="Search खोजें या बोलें..."
+      autocomplete="off"
+    >
+
+    <button class="voice-search" aria-label="Voice Search">
+      <i class="fa-solid fa-microphone"></i>
+    </button>
+
+  </div>
+
+
+  <!-- HOME BANNER -->
+
+  <section class="home-banner-section">
+
+    <div class="banner-slider" id="bannerSlider">
+
+      <div class="banner-track" id="bannerTrack"></div>
+
+    </div>
+
+    <div class="banner-indicators" id="bannerIndicators"></div>
+
+  </section>
+
+
+
+
+
+  <!-- MAIN CATEGORIES -->
+
+  <section class="home-section">
+
+    <div class="section-heading">
+      <div>
+        <!-- <span>EXPLORE YOUR VILLAGE</span> -->
+        <h2>Services</h2>
+      </div>
+
+      <!-- <small>सभी Categories</small> -->
+    </div>
+
+    <div class="category-grid" id="categoryGrid"></div>
+
+  </section>
+
+
+  <!-- REGISTRATION BANNER -->
+
+  <section class="registration-promo">
+
+    <div>
+      <span>GROW WITH YOUR VILLAGE</span>
+      <h3>अपनी सेवा भी जोड़ें</h3>
+      <p>अपनी जानकारी गाँव के लोगों तक पहुँचाएँ।</p>
+
+      <button id="openRegistration" class="primary-btn">
+        Register Now
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <i class="fa-solid fa-store promo-icon"></i>
+
+  </section>
+
+
+  <footer class="app-footer">
+    <strong>अपना गाँव</strong>
+    <span>भमौरी खुर्द · हमारा गाँव, हमारी पहचान</span>
+    <small>Version 1.0</small>
+  </footer>
+
+</section>
+
+
+<!-- =====================================
+     CATEGORY SCREEN
+===================================== -->
+
+<section class="app-screen" id="categoryScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <!-- <span>EXPLORE SERVICES</span> -->
+      <h2 id="categoryTitle">Category</h2>
+    </div>
+
+  </header>
+
+
+  <div class="category-banner" id="categoryBanner"></div>
+
+
+  <div class="search-box inner-search">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+      type="search"
+      id="categorySearch"
+      placeholder="Search or Speak a service..."
+    >
+
+    <button class="voice-search" aria-label="Voice Search">
+      <i class="fa-solid fa-microphone"></i>
+    </button>
+
+  </div>
+
+
+  <section class="listing-section">
+
+    <!-- <div class="listing-heading">
+      <h3>सभी सेवाएं</h3>
+      <span>Choose a service</span>
+    </div> -->
+
+    <div class="subcategory-list" id="subcategoryGrid"></div>
+
+  </section>
+
+</section>
+
+
+<!-- =====================================
+     SUBCATEGORY / PERSON LIST SCREEN
+===================================== -->
+
+<section class="app-screen" id="subcategoryScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <span>AVAILABLE SERVICES</span>
+      <h2 id="subcategoryTitle">Service</h2>
+    </div>
+
+  </header>
+
+
+  <div class="subcategory-banner" id="subcategoryBanner"></div>
+
+
+  <div class="search-box inner-search">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+      type="search"
+      id="subcategorySearch"
+      placeholder="Search person or service..."
+    >
+
+    <button class="voice-search" aria-label="Voice Search">
+      <i class="fa-solid fa-microphone"></i>
+    </button>
+
+  </div>
+
+
+  <section class="listing-section">
+
+    <div class="listing-heading">
+      <h3>Available Persons</h3>
+      <span>सेवा प्रदाता</span>
+    </div>
+
+    <div class="provider-list" id="providerList"></div>
+
+  </section>
+
+</section>
+
+
+<!-- =====================================
+     PERSON DETAILS
+===================================== -->
+
+<section class="app-screen" id="providerScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <span>PERSON DETAILS</span>
+      <h2>पूरी जानकारी</h2>
+    </div>
+
+  </header>
+
+  <div class="provider-details" id="providerDetails"></div>
+
+</section>
+
+
+<!-- =====================================
+     REGISTRATION SCREEN
+===================================== -->
+
+<section class="app-screen" id="registrationScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <span>JOIN OUR DIRECTORY</span>
+      <h2>अपनी सेवा जोड़ें</h2>
+    </div>
+
+  </header>
+
+
+  <div class="page-intro">
+    <h3>Register Your Service</h3>
+    <p>
+      अपनी सही जानकारी भरें ताकि गाँव के लोग
+      आपसे संपर्क कर सकें।
+    </p>
+  </div>
+
+
+  <form id="registrationForm">
+
+    <div class="form-group">
+      <label for="registrationName">पूरा नाम *</label>
+      <input type="text" id="registrationName" required placeholder="अपना नाम लिखें">
+    </div>
+
+    <div class="form-group">
+      <label for="registrationAddress">पूरा पता *</label>
+      <input type="text" id="registrationAddress" required placeholder="अपना पता लिखें">
+    </div>
+
+    <div class="form-group">
+      <label for="registrationPhone">मोबाइल नंबर *</label>
+      <input type="tel" id="registrationPhone" maxlength="10" required placeholder="10 अंकों का नंबर">
+    </div>
+
+    <div class="form-group">
+      <label for="registrationCategory">Category *</label>
+      <select id="registrationCategory" required>
+        <option value="">Category चुनें</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="registrationSubcategory">Subcategory *</label>
+      <select id="registrationSubcategory" required>
+        <option value="">Subcategory चुनें</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="registrationDetails">सेवा की जानकारी</label>
+      <textarea
+        id="registrationDetails"
+        maxlength="500"
+        placeholder="अपनी सेवा के बारे में लिखें..."
+      ></textarea>
+
+      <small id="detailsCounter">0/500</small>
+    </div>
+
+    <div class="form-group">
+      <label for="registrationPhoto">अपनी फोटो</label>
+      <input type="file" id="registrationPhoto" accept="image/*">
+      <div id="photoPreview"></div>
+    </div>
+
+    <button type="submit" class="primary-btn submit-btn">
+      Submit Registration
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+  </form>
+
+</section>
+
+
+<!-- =====================================
+     NOTIFICATION SCREEN
+===================================== -->
+
+<section class="app-screen" id="notificationScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <span>STAY UPDATED</span>
+      <h2>Notifications</h2>
+    </div>
+
+  </header>
+
+  <div id="notificationContent"></div>
+
+</section>
+
+
+<!-- =====================================
+     LOCATION SCREEN
+===================================== -->
+
+<section class="app-screen" id="locationScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <span>YOUR LOCATION</span>
+      <h2>अपना गाँव चुनें</h2>
+    </div>
+
+  </header>
+
+  <div class="page-intro">
+    <p>अपनी पसंद का गाँव चुनें।</p>
+  </div>
+
+  <div class="form-group">
+    <label for="locationSelect">Select Village</label>
+    <select id="locationSelect"></select>
+  </div>
+
+  <button id="saveLocation" class="primary-btn">
+    Save Location
+  </button>
+
+</section>
+
+
+<!-- =====================================
+     PROFILE SCREEN
+===================================== -->
+
+<section class="app-screen" id="profileScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <span>YOUR ACCOUNT</span>
+      <h2>My Profile</h2>
+    </div>
+
+  </header>
+
+  <div id="profileContent" class="profile-content">
+
+    <div class="profile-icon">
+      <i class="fa-solid fa-user"></i>
+    </div>
+
+    <h3>Welcome to अपना गाँव</h3>
+
+    <p>
+      गाँव की सेवाओं और जानकारी से जुड़े रहें।
+    </p>
+
+    <button class="primary-btn" id="profileRegister">
+      Register Your Service
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     ABOUT US
+===================================== -->
+
+<section class="app-screen information-screen" id="aboutScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <span>ABOUT THE APP</span>
+      <h2>About Us</h2>
+    </div>
+
+  </header>
+
+  <div class="information-content">
+
+    <div class="information-hero">
+      <i class="fa-solid fa-house-chimney"></i>
+      <h2>अपना गाँव</h2>
+      <p>अपने गाँव का अपना ऐप</p>
+    </div>
+
+    <h3>हमारे बारे में</h3>
+
+    <p>
+      अपना गाँव एक डिजिटल प्लेटफॉर्म का demo है,
+      जिसका उद्देश्य गाँव से जुड़ी उपयोगी जानकारी,
+      स्थानीय सेवाओं और सेवा प्रदाताओं को एक जगह
+      उपलब्ध कराने में मदद करना है।
+    </p>
+
+    <h3>हमारा उद्देश्य</h3>
+
+    <p>
+      गाँव के लोगों को स्थानीय सेवाओं की जानकारी
+      आसानी से मिल सके और जरूरत के अनुसार
+      सेवा प्रदाताओं से संपर्क किया जा सके।
+    </p>
+
+    <h3>हमारी सोच</h3>
+
+    <p>
+      एक ऐसा डिजिटल स्थान जहाँ गाँव की जानकारी,
+      स्थानीय सेवाएँ और लोगों का आपसी जुड़ाव
+      सरल तरीके से उपलब्ध हो।
+    </p>
+
+    <p class="information-note">
+      यह एक स्वतंत्र community project है।
+      यह किसी सरकारी विभाग या ग्राम पंचायत का
+      आधिकारिक ऐप नहीं है।
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     PRIVACY POLICY
+===================================== -->
+
+<section class="app-screen information-screen" id="privacyScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <span>YOUR PRIVACY</span>
+      <h2>Privacy Policy</h2>
+    </div>
+
+  </header>
+
+  <div class="information-content">
+
+    <p class="policy-date">Last Updated: December 2026</p>
+
+    <h3>1. Introduction</h3>
+
+    <p>
+      यह Privacy Policy बताती है कि अपना गाँव ऐप
+      इस्तेमाल करते समय कौन-सी जानकारी ली जा सकती है
+      और उसका उपयोग किस प्रकार किया जा सकता है।
+    </p>
+
+    <h3>2. Information We Collect</h3>
+
+    <p>
+      सेवा registration के दौरान नाम, मोबाइल नंबर,
+      पता, सेवा की जानकारी और profile photo जैसी
+      जानकारी माँगी जा सकती है।
+    </p>
+
+    <h3>3. Use of Information</h3>
+
+    <p>
+      दी गई जानकारी का उपयोग सेवा प्रदाताओं की
+      profile दिखाने और users को उनसे संपर्क
+      करने में सहायता देने के लिए किया जा सकता है।
+    </p>
+
+    <h3>4. Contact Information</h3>
+
+    <p>
+      यदि कोई सेवा प्रदाता अपना मोबाइल नंबर सार्वजनिक
+      रूप से देता है, तो अन्य users उस नंबर के माध्यम
+      से संपर्क कर सकते हैं।
+    </p>
+
+    <h3>5. Data Security</h3>
+
+    <p>
+      जानकारी की सुरक्षा महत्वपूर्ण है। किसी भी
+      वास्तविक online data storage के लिए उचित
+      server और security व्यवस्था आवश्यक होगी।
+    </p>
+
+    <h3>6. Third-Party Services</h3>
+
+    <p>
+      कुछ बाहरी सेवाएँ या links ऐप के बाहर खुल सकते हैं।
+      उनकी अपनी privacy policies लागू हो सकती हैं।
+    </p>
+
+    <h3>7. Policy Updates</h3>
+
+    <p>
+      जरूरत के अनुसार इस policy में बदलाव किए जा सकते हैं।
+    </p>
+
+    <p class="information-note">
+      यह प्रारंभिक demo policy है। वास्तविक launch से
+      पहले लागू data collection और storage व्यवस्था
+      के अनुसार इसे update करना आवश्यक है।
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     TERMS & CONDITIONS
+===================================== -->
+
+<section class="app-screen information-screen" id="termsScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <span>APP GUIDELINES</span>
+      <h2>Terms & Conditions</h2>
+    </div>
+
+  </header>
+
+  <div class="information-content">
+
+    <h3>1. Acceptance</h3>
+
+    <p>
+      अपना गाँव ऐप का उपयोग करके आप इन शर्तों
+      से सहमत होते हैं।
+    </p>
+
+    <h3>2. Correct Information</h3>
+
+    <p>
+      सेवा registration करते समय सही और वैध जानकारी
+      देना उपयोगकर्ता की जिम्मेदारी है।
+    </p>
+
+    <h3>3. Service Providers</h3>
+
+    <p>
+      ऐप पर दिखाई गई सेवाओं की वास्तविक उपलब्धता,
+      गुणवत्ता और शर्तों की पुष्टि सीधे सेवा प्रदाता
+      से करें।
+    </p>
+
+    <h3>4. User Responsibility</h3>
+
+    <p>
+      किसी सेवा को चुनने या किसी व्यक्ति से संपर्क
+      करने से पहले आवश्यक जानकारी स्वयं verify करें।
+    </p>
+
+    <h3>5. Misuse</h3>
+
+    <p>
+      गलत जानकारी, भ्रामक content या अनुचित उपयोग
+      की अनुमति नहीं है।
+    </p>
+
+    <h3>6. Changes</h3>
+
+    <p>
+      ऐप की सुविधाओं और इन शर्तों में समय-समय पर
+      बदलाव हो सकते हैं।
+    </p>
+
+    <p class="information-note">
+      यह प्रारंभिक demo terms page है। वास्तविक
+      deployment से पहले इसे project की वास्तविक
+      कार्यप्रणाली के अनुसार final करें।
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     CONTACT US
+===================================== -->
+
+<section class="app-screen information-screen" id="contactScreen">
+
+  <header class="inner-header">
+
+    <button class="back-button icon-btn" aria-label="Go back">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <span>GET IN TOUCH</span>
+      <h2>Contact Us</h2>
+    </div>
+
+  </header>
+
+  <div class="information-content">
+
+    <div class="information-hero">
+      <i class="fa-solid fa-headset"></i>
+      <h2>हमसे संपर्क करें</h2>
+      <p>We are here to help.</p>
+    </div>
+
+    <h3>सुझाव और सहायता</h3>
+
+    <p>
+      ऐप से संबंधित सुझाव, गलत जानकारी में सुधार
+      या किसी समस्या के लिए project administrator
+      से संपर्क करें।
+    </p>
+
+    <p class="information-note">
+      यहाँ अपना verified email address और contact
+      details जोड़ें।
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     MENU OVERLAY
+===================================== -->
+
+<div class="menu-overlay" id="menuOverlay">
+
+  <div class="menu-panel">
+
+    <div class="menu-top">
+
+      <div class="menu-brand">
+        <div class="menu-brand-icon">
+          <i class="fa-solid fa-house-chimney"></i>
+        </div>
+
+        <div>
+          <h2>अपना गाँव</h2>
+          <span>भमौरी खुर्द</span>
+        </div>
+      </div>
+
+      <button id="closeMenu" class="icon-btn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+    </div>
+
+
+    <div class="menu-village-banner">
+      <span>WELCOME TO</span>
+      <h2>हमारा गाँव</h2>
+      <p>एक गाँव · एक पहचान · एक परिवार</p>
+    </div>
+
+
+    <div class="menu-section">
+
+      <span class="menu-label">EXPLORE</span>
+
+      <button class="menu-item" id="menuHome" type="button">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <button class="menu-item" id="menuRegister" type="button">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>Register Your Service</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <button class="menu-item" id="menuLocation" type="button">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Change Location</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+    </div>
+
+
+    <div class="menu-section">
+
+      <span class="menu-label">INFORMATION</span>
+
+      <button class="menu-item" id="menuAbout" type="button">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>About Us</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <button class="menu-item" id="menuPrivacy" type="button">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Privacy Policy</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <button class="menu-item" id="menuTerms" type="button">
+        <i class="fa-solid fa-file-contract"></i>
+        <span>Terms & Conditions</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <button class="menu-item" id="menuContact" type="button">
+        <i class="fa-solid fa-headset"></i>
+        <span>Contact Us</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+    </div>
+
+
+    <div class="menu-section">
+
+      <span class="menu-label">MORE</span>
+
+      <button class="menu-item" id="menuShare" type="button">
+        <i class="fa-solid fa-share-nodes"></i>
+        <span>Share App</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <button class="menu-item" id="menuRate" type="button">
+        <i class="fa-solid fa-star"></i>
+        <span>Rate App</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+    </div>
+
+
+    <div class="menu-footer">
+      <strong>अपना गाँव</strong>
+      <span>आत्मनिर्भर गाँव • डिजिटल गाँव</span>
+      <small>Version 1.0</small>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================
+     ALERT POPUP
+===================================== -->
+
+<div class="alert-overlay" id="alertOverlay">
+
+  <div class="alert-box">
+
+    <div class="alert-icon" id="alertIcon">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <h3 id="alertTitle">अपना गाँव</h3>
+
+    <p id="alertMessage"></p>
+
+    <button id="closeAlert" class="primary-btn">
+      OK
+    </button>
+
+  </div>
+
+</div>
+
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
