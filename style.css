@@ -812,7 +812,7 @@ background: #F4FBFE;
 
   text-align: left;
 
-  box-shadow: 0 3px 12px  #F4FBFE;
+  /* box-shadow: 0 3px 12px  #F4FBFE; */
   border:5px solid white;
 
   transition:

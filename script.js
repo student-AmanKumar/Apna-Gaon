@@ -41,6 +41,7 @@ const villageData = {
         {
           id: "seeds",
           name: "Engineer \u00A0 नक्शा ",
+          
           image: "Construction/1.jpeg",
           providers: [
             {
