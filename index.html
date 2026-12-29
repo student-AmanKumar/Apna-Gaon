@@ -327,79 +327,150 @@
 </section>
 
 
+<!-- updated form -->
+
 <!-- =====================================
      REGISTRATION SCREEN
 ===================================== -->
 
 <section class="app-screen" id="registrationScreen">
 
-  <!-- <header class="inner-header">
-
-    <button class="back-button icon-btn" aria-label="Go back">
+  <div class="registration-header">
+    <button
+      type="button"
+      class="registration-back-btn"
+      onclick="showScreen('homeScreen')"
+      aria-label="Go to Home"
+    >
       <i class="fa-solid fa-arrow-left"></i>
     </button>
+  </div>
 
-    <div>
-      <span>JOIN OUR DIRECTORY</span>
-      <h2>अपनी सेवा जोड़ें</h2>
-    </div>
-
-  </header> -->
-
-
-  <div class="page-intro">
-    <h3 style="margin-left: 70px;">Register Your Service</h3>
-    <p style="margin-left: 35px;">
+  <div class="registration-intro">
+    <span class="registration-eyebrow">JOIN OUR DIRECTORY</span>
+    <h2>अपनी सेवा जोड़ें</h2>
+    <p>
       अपनी सही जानकारी भरें ताकि गाँव के लोग
       आपसे संपर्क कर सकें।
     </p>
   </div>
 
-<div class="registration-header">
-  <button
-    type="button"
-    class="registration-back-btn"
-    onclick="showScreen('homeScreen')"
-    aria-label="Go to Home"
-  >
-    <i class="fa-solid fa-arrow-left"></i>
-  </button>
-</div>
-
-
-  <form id="registrationForm">
+  <form id="registrationForm" novalidate>
 
     <div class="form-group">
       <label for="registrationName">पूरा नाम *</label>
-      <input type="text" id="registrationName" required placeholder="अपना नाम लिखें">
+      <input
+        type="text"
+        id="registrationName"
+        placeholder="अपना पूरा नाम लिखें"
+        required
+      >
     </div>
 
     <div class="form-group">
       <label for="registrationAddress">पूरा पता *</label>
-      <input type="text" id="registrationAddress" required placeholder="अपना पता लिखें">
+      <input
+        type="text"
+        id="registrationAddress"
+        placeholder="अपना पूरा पता लिखें"
+        required
+      >
     </div>
 
     <div class="form-group">
       <label for="registrationPhone">मोबाइल नंबर *</label>
-      <input type="tel" id="registrationPhone" maxlength="10" required placeholder="10 अंकों का नंबर">
+      <input
+        type="tel"
+        id="registrationPhone"
+        maxlength="10"
+        inputmode="numeric"
+        placeholder="10 अंकों का मोबाइल नंबर"
+        required
+      >
     </div>
 
-    <div class="form-group">
-      <label for="registrationCategory">Category *</label>
-      <select id="registrationCategory" required>
-        <option value="">Category चुनें</option>
-      </select>
+    <!-- CATEGORY CUSTOM DROPDOWN -->
+
+    <div class="form-group custom-select-group">
+
+      <label>Category *</label>
+
+      <div class="custom-dropdown" id="categoryDropdown">
+
+        <button
+          type="button"
+          class="custom-dropdown-trigger"
+          id="categoryTrigger"
+          aria-expanded="false"
+        >
+          <span id="categorySelected">अपनी Category चुनें</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+
+        <div class="custom-dropdown-menu" id="categoryMenu">
+
+          <div class="custom-dropdown-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="search"
+              id="categorySearch"
+              placeholder="Category खोजें..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="custom-dropdown-list" id="categoryList"></div>
+
+        </div>
+      </div>
+
+      <input type="hidden" id="registrationCategory">
+
     </div>
 
-    <div class="form-group">
-      <label for="registrationSubcategory">Subcategory *</label>
-      <select id="registrationSubcategory" required>
-        <option value="">Subcategory चुनें</option>
-      </select>
+    <!-- SUBCATEGORY CUSTOM DROPDOWN -->
+
+    <div class="form-group custom-select-group">
+
+      <label>Subcategory *</label>
+
+      <div class="custom-dropdown disabled" id="subcategoryDropdown">
+
+        <button
+          type="button"
+          class="custom-dropdown-trigger"
+          id="subcategoryTrigger"
+          aria-expanded="false"
+          disabled
+        >
+          <span id="subcategorySelected">पहले Category चुनें</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+
+        <div class="custom-dropdown-menu" id="subcategoryMenu">
+
+          <div class="custom-dropdown-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="search"
+              id="subcategorySearch"
+              placeholder="Subcategory खोजें..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="custom-dropdown-list" id="subcategoryList"></div>
+
+        </div>
+      </div>
+
+      <input type="hidden" id="registrationSubcategory">
+
     </div>
 
     <div class="form-group">
       <label for="registrationDetails">सेवा की जानकारी</label>
+
       <textarea
         id="registrationDetails"
         maxlength="500"
@@ -411,7 +482,13 @@
 
     <div class="form-group">
       <label for="registrationPhoto">अपनी फोटो</label>
-      <input type="file" id="registrationPhoto" accept="image/*">
+
+      <input
+        type="file"
+        id="registrationPhoto"
+        accept="image/*"
+      >
+
       <div id="photoPreview"></div>
     </div>
 
@@ -419,6 +496,12 @@
       Submit Registration
       <i class="fa-solid fa-arrow-right"></i>
     </button>
+
+    <div
+      id="registrationMessage"
+      role="status"
+      aria-live="polite"
+    ></div>
 
   </form>
 
@@ -433,7 +516,12 @@
 
   <header class="inner-header">
 
-    <button class="back-button icon-btn" aria-label="Go back">
+    <button
+      type="button"
+      class="back-button icon-btn"
+      aria-label="Go back"
+      onclick="goBack()"
+    >
       <i class="fa-solid fa-arrow-left"></i>
     </button>
 
@@ -444,7 +532,24 @@
 
   </header>
 
-  <div id="notificationContent"></div>
+  <div id="notificationContent">
+
+    <div class="notification-empty">
+
+      <div class="notification-empty-icon">
+        <i class="fa-regular fa-bell"></i>
+      </div>
+
+      <h3>कोई Notification नहीं है</h3>
+
+      <p>
+        गाँव से जुड़ी नई जानकारी और अपडेट
+        यहाँ दिखाई देंगे।
+      </p>
+
+    </div>
+
+  </div>
 
 </section>
 

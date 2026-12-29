@@ -2513,3 +2513,636 @@ function initializeApp() {
 
 document.addEventListener("DOMContentLoaded", initializeApp);
 
+// updated form validatyion
+
+/* =========================================================
+   APNA GAON — FINAL JAVASCRIPT
+   REGISTRATION + HOME STATUS TRACKER
+   NO NOTIFICATIONS
+========================================================= */
+
+"use strict";
+
+function initializeApnaGaonRegistration() {
+
+  const form = document.getElementById("registrationForm");
+
+  if (!form || form.dataset.initialized === "true") return;
+
+  const el = {
+    categoryDropdown: document.getElementById("categoryDropdown"),
+    subcategoryDropdown: document.getElementById("subcategoryDropdown"),
+    categoryTrigger: document.getElementById("categoryTrigger"),
+    subcategoryTrigger: document.getElementById("subcategoryTrigger"),
+    categorySelected: document.getElementById("categorySelected"),
+    subcategorySelected: document.getElementById("subcategorySelected"),
+    categoryHidden: document.getElementById("registrationCategory"),
+    subcategoryHidden: document.getElementById("registrationSubcategory"),
+    categoryList: document.getElementById("categoryList"),
+    subcategoryList: document.getElementById("subcategoryList"),
+    categorySearch: document.getElementById("categorySearch"),
+    subcategorySearch: document.getElementById("subcategorySearch"),
+    detailsInput: document.getElementById("registrationDetails"),
+    detailsCounter: document.getElementById("detailsCounter"),
+    photoInput: document.getElementById("registrationPhoto"),
+    photoPreview: document.getElementById("photoPreview"),
+    message: document.getElementById("registrationMessage"),
+    nameInput: document.getElementById("registrationName"),
+    addressInput: document.getElementById("registrationAddress"),
+    phoneInput: document.getElementById("registrationPhone")
+  };
+
+  if (Object.values(el).some(item => !item)) {
+    console.error("Apna Gaon: Required registration element missing.");
+    return;
+  }
+
+  form.dataset.initialized = "true";
+  form.noValidate = true;
+
+  let selectedCategory = null;
+  let selectedSubcategory = null;
+  let photoURL = null;
+  let redirectTimer = null;
+
+  window.apnaGaonRegistrations =
+    window.apnaGaonRegistrations || [];
+
+
+  /* =====================================================
+     1. CATEGORY DATA
+  ===================================================== */
+
+  function getCategories() {
+    if (
+      typeof villageData !== "undefined" &&
+      Array.isArray(villageData.categories)
+    ) {
+      return villageData.categories;
+    }
+
+    return [];
+  }
+
+  function getItemName(item) {
+    if (!item) return "";
+    if (typeof item === "string") return item;
+
+    return item.name || item.title || item.label || item.id || "";
+  }
+
+
+  /* =====================================================
+     2. MESSAGES
+  ===================================================== */
+
+  function showMessage(text, type) {
+    el.message.textContent = text;
+    el.message.className = "show " + type;
+  }
+
+  function clearMessage() {
+    el.message.textContent = "";
+    el.message.className = "";
+  }
+
+  function showSuccessMessage(name) {
+    el.message.replaceChildren();
+
+    const first = document.createElement("span");
+    first.textContent = "धन्यवाद ";
+
+    const highlighted = document.createElement("strong");
+    highlighted.className = "ag-highlight-name";
+    highlighted.textContent = name;
+
+    const last = document.createElement("span");
+    last.textContent =
+      " जी! आपकी जानकारी सफलतापूर्वक प्राप्त हो गई है।";
+
+    el.message.append(first, highlighted, last);
+    el.message.className = "show success";
+  }
+
+
+  /* =====================================================
+     3. DROPDOWNS
+  ===================================================== */
+
+  function closeDropdowns() {
+    [el.categoryDropdown, el.subcategoryDropdown].forEach(dropdown => {
+      dropdown.classList.remove("open");
+
+      dropdown.closest(".form-group")
+        ?.classList.remove("dropdown-active");
+
+      dropdown.querySelector(".custom-dropdown-trigger")
+        ?.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function openDropdown(dropdown) {
+    closeDropdowns();
+
+    dropdown.classList.add("open");
+
+    dropdown.closest(".form-group")
+      ?.classList.add("dropdown-active");
+
+    dropdown.querySelector(".custom-dropdown-trigger")
+      ?.setAttribute("aria-expanded", "true");
+
+    dropdown.querySelector("input[type='search']")?.focus();
+  }
+
+  function renderOptions(list, items, query, selectedId, callback) {
+    list.replaceChildren();
+
+    const search = (query || "").trim().toLocaleLowerCase("hi");
+
+    const filtered = items.filter(item =>
+      getItemName(item).toLocaleLowerCase("hi").includes(search)
+    );
+
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "custom-dropdown-empty";
+      empty.textContent = "कोई नाम नहीं मिला";
+      list.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(item => {
+      const option = document.createElement("button");
+
+      option.type = "button";
+      option.className = "custom-dropdown-option";
+
+      if (String(item.id) === String(selectedId)) {
+        option.classList.add("selected");
+      }
+
+      const title = document.createElement("span");
+      title.textContent = getItemName(item);
+      option.appendChild(title);
+
+      if (String(item.id) === String(selectedId)) {
+        const icon = document.createElement("i");
+        icon.className = "fa-solid fa-check";
+        option.appendChild(icon);
+      }
+
+      option.addEventListener("click", () => callback(item));
+      list.appendChild(option);
+    });
+  }
+
+
+  /* =====================================================
+     4. CATEGORY
+  ===================================================== */
+
+  function loadCategories() {
+    renderOptions(
+      el.categoryList,
+      getCategories(),
+      el.categorySearch.value,
+      el.categoryHidden.value,
+      selectCategory
+    );
+  }
+
+  function selectCategory(category) {
+    selectedCategory = category;
+    selectedSubcategory = null;
+
+    el.categoryHidden.value = category.id;
+    el.categorySelected.textContent = getItemName(category);
+
+    el.subcategoryHidden.value = "";
+    el.subcategorySelected.textContent = "अपनी Subcategory चुनें";
+    el.subcategorySearch.value = "";
+
+    el.subcategoryDropdown.classList.remove("disabled");
+    el.subcategoryTrigger.disabled = false;
+
+    loadSubcategories();
+    clearMessage();
+    closeDropdowns();
+  }
+
+
+  /* =====================================================
+     5. SUBCATEGORY
+  ===================================================== */
+
+  function loadSubcategories() {
+    const subcategories = selectedCategory?.subcategories || [];
+
+    renderOptions(
+      el.subcategoryList,
+      subcategories,
+      el.subcategorySearch.value,
+      el.subcategoryHidden.value,
+      selectSubcategory
+    );
+  }
+
+  function selectSubcategory(subcategory) {
+    selectedSubcategory = subcategory;
+
+    el.subcategoryHidden.value = subcategory.id;
+    el.subcategorySelected.textContent = getItemName(subcategory);
+
+    clearMessage();
+    closeDropdowns();
+  }
+
+
+  /* =====================================================
+     6. DROPDOWN EVENTS
+  ===================================================== */
+
+  el.categoryTrigger.addEventListener("click", event => {
+    event.preventDefault();
+
+    if (el.categoryDropdown.classList.contains("open")) {
+      closeDropdowns();
+    } else {
+      openDropdown(el.categoryDropdown);
+      loadCategories();
+    }
+  });
+
+  el.subcategoryTrigger.addEventListener("click", event => {
+    event.preventDefault();
+
+    if (!selectedCategory) {
+      showMessage("कृपया पहले Category चुनें।", "error");
+      return;
+    }
+
+    if (el.subcategoryDropdown.classList.contains("open")) {
+      closeDropdowns();
+    } else {
+      openDropdown(el.subcategoryDropdown);
+      loadSubcategories();
+    }
+  });
+
+  el.categorySearch.addEventListener("input", loadCategories);
+  el.subcategorySearch.addEventListener("input", loadSubcategories);
+
+  document.addEventListener("click", event => {
+    if (
+      !el.categoryDropdown.contains(event.target) &&
+      !el.subcategoryDropdown.contains(event.target)
+    ) {
+      closeDropdowns();
+    }
+  });
+
+
+  /* =====================================================
+     7. INPUT VALIDATION
+  ===================================================== */
+
+  el.phoneInput.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+    clearMessage();
+  });
+
+  [el.nameInput, el.addressInput, el.detailsInput].forEach(input => {
+    input.addEventListener("input", clearMessage);
+  });
+
+  el.detailsInput.addEventListener("input", function () {
+    el.detailsCounter.textContent = `${this.value.length}/500`;
+  });
+
+
+  /* =====================================================
+     8. PHOTO PREVIEW
+  ===================================================== */
+
+  el.photoInput.addEventListener("change", function () {
+    el.photoPreview.replaceChildren();
+
+    if (photoURL) {
+      URL.revokeObjectURL(photoURL);
+      photoURL = null;
+    }
+
+    const file = this.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("कृपया सही फोटो चुनें।");
+      this.value = "";
+      return;
+    }
+
+    photoURL = URL.createObjectURL(file);
+
+    const image = document.createElement("img");
+    image.src = photoURL;
+    image.alt = "Selected Photo Preview";
+
+    el.photoPreview.appendChild(image);
+    clearMessage();
+  });
+
+
+  /* =====================================================
+     9. HOME SCREEN STATUS
+  ===================================================== */
+
+  function renderRegistrationStatus() {
+
+    const homeScreen = document.getElementById("homeScreen");
+    if (!homeScreen) return;
+
+    let section = document.getElementById(
+      "apnaGaonRegistrationStatus"
+    );
+
+    if (!section) {
+      section = document.createElement("section");
+      section.id = "apnaGaonRegistrationStatus";
+      homeScreen.appendChild(section);
+    }
+
+    section.replaceChildren();
+
+    const records = window.apnaGaonRegistrations || [];
+
+    if (!records.length) {
+      section.style.display = "none";
+      return;
+    }
+
+    section.style.display = "block";
+
+    /* HEADER */
+
+    const header = document.createElement("div");
+    header.className = "ag-status-header";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "मेरी सबमिट की गई जानकारी";
+
+    const count = document.createElement("span");
+    count.className = "ag-status-count";
+    count.textContent = String(records.length).padStart(2, "0");
+
+    header.append(heading, count);
+    section.appendChild(header);
+
+
+    /* REGISTRATION ITEMS */
+
+    [...records].reverse().forEach(record => {
+
+      const item = document.createElement("div");
+      item.className = "ag-status-item";
+
+      const info = document.createElement("div");
+      info.className = "ag-status-info";
+
+      const name = document.createElement("div");
+      name.className = "ag-status-name";
+      name.textContent = record.name;
+
+      const category = document.createElement("div");
+      category.className = "ag-status-category";
+      category.textContent =
+        record.category + " · " + record.subcategory;
+
+      const date = document.createElement("div");
+      date.className = "ag-status-date";
+      date.textContent = record.date;
+
+      info.append(name, category, date);
+
+      const status = document.createElement("span");
+      status.className = "ag-status-pending";
+      status.textContent = "जाँच बाकी";
+
+
+      /* TRACKING */
+
+      const tracker = document.createElement("div");
+      tracker.className = "ag-status-tracker";
+
+      const steps = [
+        { label: "जमा", state: "completed" },
+        { label: "जाँच", state: "active" },
+        { label: "स्वीकृत", state: "pending" }
+      ];
+
+      steps.forEach((step, index) => {
+
+        const stepElement = document.createElement("div");
+        stepElement.className =
+          "ag-tracker-step " + step.state;
+
+        const dot = document.createElement("span");
+        dot.className = "ag-tracker-dot";
+
+        const label = document.createElement("span");
+        label.className = "ag-tracker-label";
+        label.textContent = step.label;
+
+        stepElement.append(dot, label);
+        tracker.appendChild(stepElement);
+
+        if (index < steps.length - 1) {
+          const connector = document.createElement("span");
+          connector.className = "ag-tracker-connector";
+
+          if (index === 0) {
+            connector.classList.add("completed");
+          }
+
+          tracker.appendChild(connector);
+        }
+
+      });
+
+      item.append(info, status, tracker);
+      section.appendChild(item);
+
+    });
+  }
+
+
+  /* =====================================================
+     10. FORM SUBMISSION
+     NO NOTIFICATION CREATED OR SENT
+  ===================================================== */
+
+  form.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    if (redirectTimer) return;
+
+    clearMessage();
+
+    const name = el.nameInput.value.trim();
+    const address = el.addressInput.value.trim();
+    const phone = el.phoneInput.value.trim();
+    const details = el.detailsInput.value.trim();
+
+    if (name.length < 2) {
+      showMessage("कृपया अपना पूरा नाम भरें।", "error");
+      el.nameInput.focus();
+      return;
+    }
+
+    if (!address) {
+      showMessage("कृपया अपना पूरा पता भरें।", "error");
+      el.addressInput.focus();
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+      showMessage("कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।", "error");
+      el.phoneInput.focus();
+      return;
+    }
+
+    if (!selectedCategory || !el.categoryHidden.value) {
+      showMessage("कृपया Category चुनें।", "error");
+      el.categoryTrigger.focus();
+      return;
+    }
+
+    if (!selectedSubcategory || !el.subcategoryHidden.value) {
+      showMessage("कृपया Subcategory चुनें।", "error");
+      el.subcategoryTrigger.focus();
+      return;
+    }
+
+    if (details.length > 500) {
+      showMessage("जानकारी 500 अक्षरों से अधिक नहीं होनी चाहिए।", "error");
+      el.detailsInput.focus();
+      return;
+    }
+
+    const record = {
+      id: Date.now(),
+      name,
+      address,
+      phone,
+      category: getItemName(selectedCategory),
+      subcategory: getItemName(selectedSubcategory),
+      details,
+      status: "Pending Review",
+      date: new Date().toLocaleDateString("hi-IN"),
+      time: new Date().toLocaleString("hi-IN")
+    };
+
+    /* ONLY HOME STATUS — NO NOTIFICATION */
+
+    window.apnaGaonRegistrations.push(record);
+
+    renderRegistrationStatus();
+
+    showSuccessMessage(name);
+
+    const submitButton = form.querySelector(
+      'button[type="submit"], input[type="submit"]'
+    );
+
+    if (submitButton) submitButton.disabled = true;
+
+    redirectTimer = setTimeout(() => {
+
+      redirectTimer = null;
+
+      form.reset();
+
+      if (submitButton) submitButton.disabled = false;
+
+      renderRegistrationStatus();
+
+      if (typeof showScreen === "function") {
+        showScreen("homeScreen");
+      }
+
+    }, 3000);
+
+  }, true);
+
+
+  /* =====================================================
+     11. FORM RESET
+  ===================================================== */
+
+  form.addEventListener("reset", function () {
+
+    if (redirectTimer) {
+      clearTimeout(redirectTimer);
+      redirectTimer = null;
+    }
+
+    selectedCategory = null;
+    selectedSubcategory = null;
+
+    el.categoryHidden.value = "";
+    el.subcategoryHidden.value = "";
+
+    el.categorySelected.textContent = "अपनी Category चुनें";
+    el.subcategorySelected.textContent = "पहले Category चुनें";
+
+    el.subcategoryDropdown.classList.add("disabled");
+    el.subcategoryTrigger.disabled = true;
+
+    el.categorySearch.value = "";
+    el.subcategorySearch.value = "";
+
+    el.detailsCounter.textContent = "0/500";
+
+    el.photoPreview.replaceChildren();
+
+    if (photoURL) {
+      URL.revokeObjectURL(photoURL);
+      photoURL = null;
+    }
+
+    clearMessage();
+    closeDropdowns();
+    loadCategories();
+
+  });
+
+
+  /* =====================================================
+     12. INITIALIZE
+  ===================================================== */
+
+  loadCategories();
+
+  el.subcategoryDropdown.classList.add("disabled");
+  el.subcategoryTrigger.disabled = true;
+
+  renderRegistrationStatus();
+
+}
+
+
+/* =========================================================
+   DOM READY
+========================================================= */
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeApnaGaonRegistration,
+    { once: true }
+  );
+} else {
+  initializeApnaGaonRegistration();
+}
