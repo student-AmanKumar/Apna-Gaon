@@ -804,7 +804,7 @@ a {
 
   padding: 11px 13px;
 
-  background: white;
+background: #F4FBFE;
   border: 1px solid var(--border);
   border-radius: 15px;
 
@@ -862,6 +862,7 @@ a {
   color: var(--primary);
 
   font-size: 10px;
+  margin-left: auto;
 }
 
 
@@ -1870,3 +1871,6 @@ header,
   text-align: center;
   color: #734425;
 }
+
+
+/* update subcategory,proviser style */

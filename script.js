@@ -40,7 +40,7 @@ const villageData = {
       subcategories: [
         {
           id: "seeds",
-          name: "Engineer ",
+          name: "Engineer \u00A0 नक्शा ",
           image: "Construction/1.jpeg",
           providers: [
             {
@@ -65,7 +65,7 @@ const villageData = {
         },
         {
           id: "farm-equipment",
-          name: "Rajmistri",
+          name: "Rajmistri \u00A0 राजमिस्त्री",
           image: "Construction/2.jpeg",
           providers: [
             {
@@ -83,14 +83,14 @@ const villageData = {
 
         {
           id: "tractor",
-          name: "Bricks",
+          name: "Bricks \u00A0 ईंट-ब्लॉक",
           image: "Construction/3.jpeg",
           providers: []
         },
         // add more subcategories as needed
         {
   id: "cement",
-  name: "सीमेंट (Cement)",
+  name: "Cement \u00A0 बालू-सरिया",
   image: "Construction/4.jpeg",
   providers: [
     { id: "cem01", name: "सीमेंट विक्रेता 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "सीमेंट की बिक्री एवं निर्माण कार्य के लिए सीमेंट उपलब्ध कराने की डेमो प्रोफाइल।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -102,7 +102,7 @@ const villageData = {
 },
 {
   id: "hardware",
-  name: "हार्डवेयर (Hardware)",
+  name: "Hardware \u00A0 हार्डवेयर-पेंट",
   image: "Construction/5.jpeg",
   providers: [
     { id: "har01", name: "हार्डवेयर विक्रेता 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "निर्माण एवं मरम्मत के लिए हार्डवेयर सामग्री की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -114,7 +114,7 @@ const villageData = {
 },
 {
   id: "tiles",
-  name: "टाइल्स (Tiles)",
+  name: "Tiles \u00A0 मिस्त्री",
   image: "Construction/6.jpeg",
   providers: [
     { id: "til01", name: "टाइल्स विक्रेता 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "फर्श एवं दीवारों के लिए टाइल्स की डेमो बिक्री सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -126,7 +126,7 @@ const villageData = {
 },
 {
   id: "water-tanker",
-  name: "पानी का टैंकर (Water Tanker)",
+  name: "Water Tanker \u00A0 टैंकर",
   image: "Construction/7.jpeg",
   providers: [
     { id: "wat01", name: "पानी टैंकर सेवा 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "निर्माण एवं अन्य जरूरतों के लिए पानी के टैंकर की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -138,7 +138,7 @@ const villageData = {
 },
 {
   id: "linter",
-  name: "लिंटर (Linter)",
+  name: "Linter \u00A0 लिंटर मशीन",
   image: "Construction/8.jpeg",
   providers: [
     { id: "lin01", name: "लिंटर ठेकेदार 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "मकान एवं भवन के लिंटर कार्य से संबंधित डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -150,7 +150,7 @@ const villageData = {
 },
 {
   id: "shuttering",
-  name: "शटरिंग (Shuttering)",
+  name: "Shuttering \u00A0 शटरिंग",
   image: "Construction/9.jpeg",
   providers: [
     { id: "shu01", name: "शटरिंग सेवा 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "छत एवं कॉलम निर्माण के लिए शटरिंग की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -162,7 +162,7 @@ const villageData = {
 },
 {
   id: "electrician",
-  name: "इलेक्ट्रीशियन (Electrician)",
+  name: "Electrician बिजली",
   image: "Construction/10.jpeg",
   providers: [
     { id: "ele01", name: "इलेक्ट्रीशियन सेवा 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "घर एवं दुकानों की बिजली वायरिंग और फिटिंग की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -175,7 +175,7 @@ const villageData = {
 
 {
   id: "plumber",
-  name: "प्लंबर (Plumber)",
+  name: "Plumber\u00A0  नल मिस्त्री",
   image: "Construction/11.jpeg",
   providers: [
     { id: "plu01", name: "प्लंबर 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "पानी की पाइपलाइन एवं नल की मरम्मत की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -187,7 +187,7 @@ const villageData = {
 },
 {
   id: "painter",
-  name: "पेंटर (Painter)",
+  name: "Painter \u00A0 पेंटर",
   image: "Construction/12.jpeg",
   providers: [
     { id: "pai01", name: "पेंटर 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "मकान की आंतरिक एवं बाहरी पेंटिंग की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -199,7 +199,7 @@ const villageData = {
 },
 {
   id: "carpenter",
-  name: "बढ़ई (Carpenter)",
+  name: "Carpenter \u00A0  बढ़ई",
   image: "Construction/13.jpeg",
   providers: [
     { id: "car01", name: "बढ़ई 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "दरवाजे, खिड़की एवं फर्नीचर बनाने की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -211,7 +211,7 @@ const villageData = {
 },
 {
   id: "labour",
-  name: "मजदूर (Labour)",
+  name: "Labour \u00A0 मजदूर",
   image: "Construction/14.jpeg",
   providers: [
     { id: "lab01", name: "मजदूर समूह 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "निर्माण एवं अन्य दैनिक कार्यों के लिए मजदूरों की डेमो प्रोफाइल।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -223,7 +223,7 @@ const villageData = {
 },
 {
   id: "glass-aluminium",
-  name: "ग्लास एवं एल्युमिनियम (Glass & Aluminium)",
+  name: "Glass & Aluminium",
   image: "Construction/15.jpeg",
   providers: [
     { id: "gla01", name: "ग्लास एवं एल्युमिनियम सेवा 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "दरवाजे, खिड़की एवं शीशे के काम की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -235,7 +235,7 @@ const villageData = {
 },
 {
   id: "pop-pvc",
-  name: "पीओपी एवं पीवीसी (POP & PVC)",
+  name: "POP & PVC \u00A0  सीलिंग",
   image: "Construction/16.jpeg",
   providers: [
     { id: "pop01", name: "पीओपी एवं पीवीसी सेवा 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "छत एवं दीवारों की पीओपी सजावट की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -247,7 +247,7 @@ const villageData = {
 },
 {
   id: "welding",
-  name: "वेल्डिंग (Welding)",
+  name: "Welding \u00A0  वेल्डिंग",
   image: "Construction/17.jpeg",
   providers: [
     { id: "wel01", name: "वेल्डिंग कारीगर 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "लोहे के गेट, ग्रिल एवं अन्य सामान की वेल्डिंग की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -259,7 +259,7 @@ const villageData = {
 },
 {
   id: "rcc-tank",
-  name: "आरसीसी टैंक (RCC Tank)",
+  name: "RCC Tank \u00A0 पानी टंकी",
   image: "Construction/18.jpeg",
   providers: [
     { id: "rcc01", name: "आरसीसी टैंक सेवा 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "पानी की टंकी के निर्माण से संबंधित डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
@@ -271,7 +271,7 @@ const villageData = {
 },
 {
   id: "tin-shed",
-  name: "टीन शेड (Tin Shed)",
+  name: "Tin Shed \u00A0 टीन शेड",
   image: "Construction/19.jpeg",
   providers: [
     { id: "tin01", name: "टीन शेड सेवा 01", image: "imgs/1.jpeg", address: "भमौरी खुर्द", phone: "", description: "घर एवं दुकानों के लिए टीन शेड लगाने की डेमो सेवा।", availability: "डेमो जानकारी — वास्तविक उपलब्धता की पुष्टि करें।" },
