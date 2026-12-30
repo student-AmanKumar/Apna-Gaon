@@ -1791,18 +1791,37 @@ function renderProviders(providers = []) {
 
   if (!container) return;
 
-  if (!Array.isArray(providers) || !providers.length) {
+ if (!Array.isArray(providers) || !providers.length) {
 
-    container.innerHTML = `
-      <div class="empty-state">
-        <i class="fa-solid fa-user-group"></i>
-        <h3>अभी कोई जानकारी उपलब्ध नहीं है</h3>
-        <p>इस उपश्रेणी में अभी कोई सेवा प्रदाता नहीं जोड़ा गया है।</p>
+  container.innerHTML = `
+    <div class="empty-state add-info-card">
+
+      <div class="empty-state-icon">
+        <i class="fa-solid fa-users"></i>
       </div>
-    `;
 
-    return;
-  }
+      <h3>अभी कोई जानकारी उपलब्ध नहीं है</h3>
+
+      <p>
+        यदि आप इस सेवा से जुड़े किसी दुकानदार, मिस्त्री
+        या व्यक्ति को जानते हैं, तो उनकी जानकारी जोड़कर
+        गाँव के लोगों की मदद करें।
+      </p>
+
+      <button
+        type="button"
+        class="add-info-btn"
+        onclick="showScreen('registrationScreen')"
+      >
+       
+       Add Info  जानकारी जोड़ें
+      </button>
+
+    </div>
+  `;
+
+  return;
+}
 
   container.innerHTML = `
     <div class="provider-list">

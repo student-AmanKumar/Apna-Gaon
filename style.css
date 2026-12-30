@@ -3039,3 +3039,64 @@ header,
 color:wheat;
   opacity: 0.85;
 }
+
+/* norecord found  card style */
+/* =========================================
+   PREMIUM ADD INFORMATION BUTTON
+========================================= */
+
+#subcategoryScreen .add-info-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 46px;
+  padding: 0 28px;
+
+  border: 1px solid #b89456;
+  border-radius: 50px;
+
+  background: linear-gradient(135deg, #244d3a, #183b2b);
+  color: #f8f1e7;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  box-shadow: 0 5px 16px rgba(36, 77, 58, 0.18);
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+#subcategoryScreen .add-info-btn i {
+  color: #d8b878;
+  font-size: 13px;
+  transition: transform 0.3s ease;
+}
+
+#subcategoryScreen .add-info-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(36, 77, 58, 0.25);
+}
+
+#subcategoryScreen .add-info-btn:hover i {
+  transform: rotate(90deg);
+}
+
+#subcategoryScreen .add-info-btn:active {
+  transform: scale(0.94);
+  box-shadow: 0 3px 9px rgba(36, 77, 58, 0.18);
+}
+
+#subcategoryScreen .add-info-btn:focus-visible {
+  outline: 3px solid rgba(184, 148, 86, 0.4);
+  outline-offset: 4px;
+}
