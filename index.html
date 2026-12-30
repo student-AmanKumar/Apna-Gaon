@@ -192,6 +192,7 @@
 </section>
 
 
+
 <!-- =====================================
      CATEGORY SCREEN
 ===================================== -->
@@ -204,9 +205,15 @@
       <i class="fa-solid fa-arrow-left"></i>
     </button>
 
-    <div>
-      <!-- <span>EXPLORE SERVICES</span> -->
-      <h2 id="categoryTitle">Category</h2>
+    <div class="category-heading">
+
+      <div class="category-heading-info">
+        <!-- <span>EXPLORE SERVICES</span> -->
+        <!-- <h2 id="categoryTitle">Category</h2> -->
+      </div>
+
+      <span id="subcategoryCount">0 Available</span>
+
     </div>
 
   </header>
@@ -234,10 +241,12 @@
 
   <section class="listing-section">
 
-    <!-- <div class="listing-heading">
+    <!--
+    <div class="listing-heading">
       <h3>सभी सेवाएं</h3>
       <span>Choose a service</span>
-    </div> -->
+    </div>
+    -->
 
     <div class="subcategory-list" id="subcategoryGrid"></div>
 
@@ -258,42 +267,63 @@
       <i class="fa-solid fa-arrow-left"></i>
     </button>
 
+    <!--
     <div>
       <span>AVAILABLE SERVICES</span>
       <h2 id="subcategoryTitle">Service</h2>
     </div>
+    -->
 
   </header>
 
 
+  <!-- SUBCATEGORY BANNER -->
+
   <div class="subcategory-banner" id="subcategoryBanner">
-     <div class="search-box inner-search">
 
-    <i class="fa-solid fa-magnifying-glass"></i>
+    <!-- TOTAL PROVIDERS COUNT -->
 
-    <input
-      type="search"
-      id="subcategorySearch"
-      placeholder="Search person or service..."
-    >
+    <div class="subcategory-provider-count" id="subcategoryProviderCount">
 
-    <button class="voice-search" aria-label="Voice Search">
-      <i class="fa-solid fa-microphone"></i>
-    </button>
+      <i class="fa-solid fa-users"></i>
+
+      <span id="providerCount">0</span>
+
+    </div>
+
+
 
   </div>
   
-  </div>
+    <!-- SEARCH BOX -->
+
+    <div class="search-box inner-search">
+
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+      <input
+        type="search"
+        id="subcategorySearch"
+        placeholder="Search person or service..."
+      >
+
+      <button class="voice-search" aria-label="Voice Search">
+        <i class="fa-solid fa-microphone"></i>
+      </button>
+
+    </div>
 
 
- 
-
+  <!-- PROVIDER LIST -->
 
   <section class="listing-section">
 
     <div class="listing-heading">
+
       <h3>Available Persons</h3>
+
       <span>सेवा प्रदाता</span>
+
     </div>
 
     <div class="provider-list" id="providerList"></div>
@@ -301,6 +331,7 @@
   </section>
 
 </section>
+
 
 
 <!-- =====================================

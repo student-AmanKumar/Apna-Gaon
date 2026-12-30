@@ -32,7 +32,7 @@ const villageData = {
 
   categories: [
     {
-      id: "agriculture",
+      id: "Construction मकान निर्माण",
       // name: "खेती-बाड़ी",
       icon: "fa-seedling",
       description: "खेती और कृषि से जुड़ी सेवाएँ",
@@ -284,73 +284,162 @@ const villageData = {
 }
       ]
     },
-    // add more
+
+
+    
+    // 2nd Category: Education
     
     
 
+  
+{
+  id: "Education शिक्षा",
+  name: "",
+  icon: "fa-graduation-cap",
+  description: "शिक्षा और पढ़ाई से जुड़ी जानकारी",
+  image: "imgs/7.jpeg",
+
+  subcategories: [
+
     {
-      id: "education",
-      // name: "शिक्षा",
-      icon: "fa-graduation-cap",
-      description: "शिक्षा और पढ़ाई से जुड़ी जानकारी",
-      image: "imgs/2.jpeg",
-      subcategories: [
+      id: "Coaching ",
+      name: "Coaching कोचिंग",
+      image: "education/1.jpeg",
+      providers: [
         {
-          id: "teachers",
-          name: "शिक्षक एवं ट्यूशन",
-          image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=500&q=80",
-          providers: [
-            {
-              id: "p201",
-              name: "डेमो शिक्षक 01",
-              image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
-              address: "डेमो पता, भमौरी खुर्द",
-              phone: "",
-              description: "यह शिक्षा श्रेणी की डेमो प्रोफाइल है। विषय, कक्षा और पढ़ाने के अनुभव की जानकारी यहाँ जोड़ें।",
-              availability: "डेमो जानकारी — पुष्टि आवश्यक।"
-            },
-            {
-              id: "p202",
-              name: "डेमो शिक्षक 02",
-              image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
-              address: "डेमो पता, भमौरी खुर्द",
-              phone: "",
-              description: "यह अस्थायी शिक्षक प्रोफाइल है। वास्तविक नाम, विषय और संपर्क विवरण बाद में बदलें।",
-              availability: "डेमो जानकारी — पुष्टि आवश्यक।"
-            }
-          ]
+          id: "p201",
+          name: "डेमो शिक्षक 01",
+          image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
+          address: "डेमो पता, भमौरी खुर्द",
+          phone: "",
+          description: "यह शिक्षा श्रेणी की डेमो प्रोफाइल है। विषय, कक्षा और पढ़ाने के अनुभव की जानकारी यहाँ जोड़ें।",
+          availability: "डेमो जानकारी — पुष्टि आवश्यक।"
         },
         {
-          id: "computer",
-          name: "कंप्यूटर शिक्षा",
-          image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80",
-          providers: [
-            {
-              id: "p203",
-              name: "डेमो कंप्यूटर प्रशिक्षक",
-              image: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&w=600&q=80",
-              address: "डेमो पता, भमौरी खुर्द",
-              phone: "",
-              description: "कंप्यूटर शिक्षा से जुड़ी डेमो जानकारी। कोर्स और प्रशिक्षण का विवरण बाद में जोड़ें।",
-              availability: "डेमो जानकारी — पुष्टि आवश्यक।"
-            }
-          ]
-        },
-        {
-          id: "stationery",
-          name: "किताबें एवं स्टेशनरी",
-          image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=500&q=80",
-          providers: []
+          id: "p202",
+          name: "डेमो शिक्षक 02",
+          image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+          address: "डेमो पता, भमौरी खुर्द",
+          phone: "",
+          description: "यह अस्थायी शिक्षक प्रोफाइल है। वास्तविक नाम, विषय और संपर्क विवरण बाद में बदलें।",
+          availability: "डेमो जानकारी — पुष्टि आवश्यक।"
         }
       ]
     },
 
     {
+      id: "College",
+      name: "College कॉलेज",
+      image: "education/2.jpeg",
+      providers: [
+        {
+          id: "p203",
+          name: "डेमो कंप्यूटर प्रशिक्षक",
+          image: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&w=600&q=80",
+          address: "डेमो पता, भमौरी खुर्द",
+          phone: "",
+          description: "कंप्यूटर शिक्षा से जुड़ी डेमो जानकारी। कोर्स और प्रशिक्षण का विवरण बाद में जोड़ें।",
+          availability: "डेमो जानकारी — पुष्टि आवश्यक।"
+        }
+      ]
+    },
+
+    {
+      id: "School",
+      name: "School स्कूल",
+      image: "education/3.jpeg",
+      providers: []
+    },
+
+    {
+      id: "Home Tutor",
+      name: "Home Tutor शिक्षक",
+      image: "education/4.jpeg",
+      providers: []
+    },
+
+    {
+      id: "Computer",
+      name: "Computer कंप्यूटर",
+      image: "education/5.jpeg",
+      providers: []
+    },
+
+    {
+      id: "Parlour",
+      name: "Parlour पार्लर क्लास",
+      image: "education/6.jpeg",
+      providers: []
+    },
+
+    {
+      id: "Dance & Music",
+      name: "Dance & Music",
+      image: "education/7.jpeg",
+      providers: []
+    },
+
+    {
+      id: "Drawing",
+      name: "Drawing चित्रकला",
+      image: "education/8.jpeg",
+      providers: []
+    },
+
+    {
+      id: "Hostel",
+      name: "Hostel हॉस्टल",
+      image: "education/9.jpeg",
+      providers: []
+    },
+
+    {
+      id: "Yoga & Gym",
+      name: "Yoga & Gym जिम",
+      image:"education/10.jpeg",
+      providers: []
+    },
+
+    {
+      id: "Sports",
+      name: "Sports खेलकूद",
+      image: "education/11.jpeg",
+      providers: []
+    },
+
+    {
+      id: "Driving",
+      name: "Driving गाड़ी सीखें",
+      image: "education/12.jpeg",
+      providers: []
+    },
+
+    {
+      id: "Books",
+      name: "Books किताब-कॉपी",
+      image: "education/13.jpeg",
+      providers: []
+    },
+
+    
+    {
+      id: "library",
+      name: "Library लाइब्रेरी",
+      image: "education/14.jpeg",
+      providers: []
+    }
+
+
+  ]
+},
+
+
+    {
       id: "health",
-      // name: "स्वास्थ्य",
+      name: "स्वास्थ्य",
       icon: "fa-heart-pulse",
       description: "स्वास्थ्य और देखभाल से जुड़ी सेवाएँ",
-      image: "imgs/1.jpeg",
+      image: "imgs/5.jpeg",
       subcategories: [
         {
           id: "doctors",
@@ -385,7 +474,7 @@ const villageData = {
 
     {
       id: "shops",
-      // name: "दुकानें एवं बाजार",
+      name: "दुकानें एवं बाजार",
       icon: "fa-shop",
       description: "दुकान और खरीदारी से जुड़ी जानकारी",
       image: "imgs/1.jpeg",
@@ -423,10 +512,10 @@ const villageData = {
 
     {
       id: "transport",
-      // name: "वाहन एवं परिवहन",
+      name: "वाहन एवं परिवहन",
       icon: "fa-car",
       description: "आवागमन और वाहन सेवाएँ",
-      image: "imgs/2.jpeg",
+      image: "imgs/3.jpeg",
       subcategories: [
         {
           id: "drivers",
@@ -467,7 +556,7 @@ const villageData = {
 
 {
   id: "construction",
-  // name: "निर्माण एवं मरम्मत",
+  name: "निर्माण एवं मरम्मत",
   icon: "fa-hammer",
   description: "मकान निर्माण और मरम्मत से जुड़ी सेवाएँ",
   image: "imgs/2.jpeg",
@@ -475,7 +564,7 @@ const villageData = {
     {
       id: "mason",
       name: "राजमिस्त्री",
-      image: "imgs/1.jpeg",
+      image: "imgs/.jpeg",
       providers: [
         ["p701", "डेमो राजमिस्त्री 01", "मकान निर्माण, चिनाई और प्लास्टर का काम।"],
         ["p702", "डेमो राजमिस्त्री 02", "दीवार और मकान निर्माण सेवाएँ।"],
@@ -529,10 +618,10 @@ const villageData = {
 
 {
   id: "wedding",
-  // name: "शादी एवं समारोह",
+  name: "शादी एवं समारोह",
   icon: "fa-champagne-glasses",
   description: "शादी और समारोह से जुड़ी सेवाएँ",
-  image: "imgs/1.jpeg",
+  image: "imgs/6.jpeg",
   subcategories: [
     {
       id: "dj",
@@ -591,7 +680,7 @@ const villageData = {
 
 {
   id: "daily-needs",
-  // name: "दैनिक जरूरतें",
+  name: "दैनिक जरूरतें",
   icon: "fa-basket-shopping",
   description: "रोजमर्रा की जरूरतों से जुड़ी सेवाएँ",
   image: "imgs/2.jpeg",
@@ -653,7 +742,7 @@ const villageData = {
 
 {
   id: "local-business",
-  // name: "स्थानीय व्यवसाय",
+  name: "स्थानीय व्यवसाय",
   icon: "fa-store",
   description: "गाँव के स्थानीय व्यवसायों की जानकारी",
   image: "imgs/1.jpeg",
@@ -715,7 +804,7 @@ const villageData = {
 
 {
   id: "village-news",
-  // name: "समाचार एवं सूचनाएँ",
+  name: "समाचार एवं सूचनाएँ",
   icon: "fa-newspaper",
   description: "गाँव की खबरें और जरूरी सूचनाएँ",
   image: "imgs/1.jpeg",
@@ -777,7 +866,7 @@ const villageData = {
 
 {
   id: "public-directory",
-  // name: "सार्वजनिक निर्देशिका",
+  name: "सार्वजनिक निर्देशिका",
   icon: "fa-address-book",
   description: "गाँव के महत्वपूर्ण संपर्क और सार्वजनिक जानकारी",
   image: "imgs/2.jpeg",
@@ -836,10 +925,10 @@ const villageData = {
     
     {
       id: "village-info",
-      // name: "गाँव की जानकारी",
+      name: "गाँव की जानकारी",
       icon: "fa-house",
       description: "गाँव और स्थानीय जानकारी",
-      image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=500&q=80",
+      image: "imgs/4.jpeg",
       subcategories: [
         {
           id: "public-services",
@@ -1413,90 +1502,181 @@ function renderCategories(categories = villageData.categories) {
   });
 }
 
-
 /* =========================================================
    8. CATEGORY PAGE
 ========================================================= */
 
 function openCategory(categoryId) {
+
+  // Find Selected Category
   const category = villageData.categories.find(
-    item => item.id === categoryId
+    item => String(item.id).trim() === String(categoryId).trim()
   );
 
-  if (!category) return;
+  if (!category) {
+    console.error("Category not found:", categoryId);
+    return;
+  }
 
   currentCategory = category;
   currentSubcategory = null;
 
-  $("#categoryTitle").textContent = category.name;
+  const categoryName = category.name || categoryId;
 
-  const banner = $("#categoryBanner");
+  const subcategories = category.subcategories || [];
+  const totalSubcategories = subcategories.length;
+
+  /* =========================================
+     CATEGORY TITLE
+  ========================================= */
+
+  const categoryTitle = document.getElementById("categoryTitle");
+
+  if (categoryTitle) {
+    categoryTitle.textContent = categoryName;
+  }
+
+  /* =========================================
+     SUBCATEGORY TOTAL COUNT
+  ========================================= */
+
+  const subcategoryCount = document.getElementById("subcategoryCount");
+
+  if (subcategoryCount) {
+    subcategoryCount.textContent = `${totalSubcategories} Available `;
+  }
+
+  /* =========================================
+     CATEGORY BANNER
+  ========================================= */
+
+  const banner = document.getElementById("categoryBanner");
 
   if (banner) {
+
     banner.innerHTML = `
       <img
-        src="${escapeHTML(category.image)}"
-        alt="${escapeHTML(category.name)}"
+        class="category-banner-image"
+        alt=""
         onerror="imageFallback(this)"
       >
+
       <div class="category-banner-content">
-        <h2>${escapeHTML(category.name)}</h2>
+        <h2></h2>
       </div>
     `;
+
+    const bannerImage = banner.querySelector("img");
+    const bannerHeading = banner.querySelector("h2");
+
+    if (bannerImage) {
+      bannerImage.src = category.image || "";
+      bannerImage.alt = categoryName;
+    }
+
+    if (bannerHeading) {
+      bannerHeading.textContent = categoryName;
+    }
   }
 
-  if ($("#categorySearch")) {
-    $("#categorySearch").value = "";
+  /* =========================================
+     CATEGORY SEARCH RESET
+  ========================================= */
+
+  const categorySearch = document.getElementById("categorySearch");
+
+  if (categorySearch) {
+    categorySearch.value = "";
   }
 
-  renderSubcategories(category.subcategories);
+  /* =========================================
+     RENDER SUBCATEGORIES
+  ========================================= */
+
+  renderSubcategories(subcategories);
+
+  /* =========================================
+     SHOW CATEGORY SCREEN
+  ========================================= */
+
   showScreen("categoryScreen");
 }
 
+
+/* =========================================================
+   RENDER SUBCATEGORIES
+========================================================= */
+
 function renderSubcategories(subcategories = []) {
-  const container = $("#subcategoryGrid");
+
+  const container = document.getElementById("subcategoryGrid");
 
   if (!container) return;
 
+  /* =========================================
+     EMPTY STATE
+  ========================================= */
+
   if (!subcategories.length) {
+
     container.innerHTML = `
       <div class="empty-state">
         <i class="fa-solid fa-folder-open"></i>
         <h3>अभी कोई उपश्रेणी उपलब्ध नहीं है</h3>
       </div>
     `;
+
     return;
   }
 
+  /* =========================================
+     SUBCATEGORY LIST
+  ========================================= */
+
   container.innerHTML = `
     <div class="subcategory-list">
+
       ${subcategories.map(item => `
+
         <button
           class="subcategory-card"
           type="button"
-          data-subcategory="${escapeHTML(item.id)}"
+          data-subcategory="${escapeHTML(String(item.id || ""))}"
         >
+
           <img
-            src="${escapeHTML(item.image)}"
-            alt="${escapeHTML(item.name)}"
+            src="${escapeHTML(item.image || "")}"
+            alt="${escapeHTML(item.name || "")}"
             onerror="imageFallback(this)"
           >
 
           <span class="subcategory-name">
-            ${escapeHTML(item.name)}
+            ${escapeHTML(item.name || "अन्य")}
           </span>
 
-
         </button>
+
       `).join("")}
+
     </div>
   `;
 
+  /* =========================================
+     SUBCATEGORY CLICK EVENTS
+  ========================================= */
+
   $$(".subcategory-card", container).forEach(card => {
+
     card.addEventListener("click", () => {
-      openSubcategory(card.dataset.subcategory);
+
+      const subcategoryId = card.dataset.subcategory;
+
+      openSubcategory(subcategoryId);
+
     });
+
   });
+
 }
 
 
@@ -1505,38 +1685,97 @@ function renderSubcategories(subcategories = []) {
 ========================================================= */
 
 function openSubcategory(subcategoryId) {
+
   if (!currentCategory) return;
 
-  const subcategory = currentCategory.subcategories.find(
-    item => item.id === subcategoryId
+  const subcategory = (currentCategory.subcategories || []).find(
+    item => String(item.id).trim() === String(subcategoryId).trim()
   );
 
   if (!subcategory) return;
 
+  // Set current subcategory
   currentSubcategory = subcategory;
 
-  $("#subcategoryTitle").textContent = subcategory.name;
+  // Get providers safely
+  const providers = Array.isArray(subcategory.providers)
+    ? subcategory.providers
+    : [];
 
+  // Automatically calculate total providers
+  const providerCount = $("#providerCount");
+
+  if (providerCount) {
+    providerCount.textContent = providers.length;
+  }
+
+  // Update banner without removing search/count elements
   const banner = $("#subcategoryBanner");
 
   if (banner) {
-    banner.innerHTML = `
-      <img
-        src="${escapeHTML(subcategory.image)}"
-        alt="${escapeHTML(subcategory.name)}"
-        onerror="imageFallback(this)"
-      >
-      <div class="category-banner-content">
-        <h2>${escapeHTML(subcategory.name)}</h2>
-      </div>
-    `;
+
+    // Create or reuse banner image
+    let bannerImage = banner.querySelector(".subcategory-banner-image");
+
+    if (!bannerImage) {
+
+      bannerImage = document.createElement("img");
+      bannerImage.className = "subcategory-banner-image";
+      bannerImage.alt = "";
+
+      bannerImage.onerror = function () {
+        imageFallback(this);
+      };
+
+      banner.insertBefore(
+        bannerImage,
+        banner.firstChild
+      );
+    }
+
+    // Create or reuse banner content
+    let bannerContent = banner.querySelector(".category-banner-content");
+
+    if (!bannerContent) {
+
+      bannerContent = document.createElement("div");
+      bannerContent.className = "category-banner-content";
+
+      const heading = document.createElement("h2");
+
+      bannerContent.appendChild(heading);
+
+      const searchBox = banner.querySelector(".search-box");
+
+      banner.insertBefore(
+        bannerContent,
+        searchBox || null
+      );
+    }
+
+    // Set banner image
+    bannerImage.src = subcategory.image || "";
+    bannerImage.alt = subcategory.name || "";
+
+    // Set banner title
+    const heading = bannerContent.querySelector("h2");
+
+    if (heading) {
+      heading.textContent = subcategory.name || "";
+    }
   }
 
-  if ($("#subcategorySearch")) {
-    $("#subcategorySearch").value = "";
+  // Reset search
+  const searchInput = $("#subcategorySearch");
+
+  if (searchInput) {
+    searchInput.value = "";
   }
 
-  renderProviders(subcategory.providers);
+  // Render provider list
+  renderProviders(providers);
+
+  // Show screen
   showScreen("subcategoryScreen");
 }
 
@@ -1547,11 +1786,13 @@ function openSubcategory(subcategoryId) {
 ========================================================= */
 
 function renderProviders(providers = []) {
+
   const container = $("#providerList");
 
   if (!container) return;
 
-  if (!providers.length) {
+  if (!Array.isArray(providers) || !providers.length) {
+
     container.innerHTML = `
       <div class="empty-state">
         <i class="fa-solid fa-user-group"></i>
@@ -1559,6 +1800,7 @@ function renderProviders(providers = []) {
         <p>इस उपश्रेणी में अभी कोई सेवा प्रदाता नहीं जोड़ा गया है।</p>
       </div>
     `;
+
     return;
   }
 
@@ -1568,15 +1810,15 @@ function renderProviders(providers = []) {
       ${providers.map(provider => `
         <article
           class="provider-card"
-          data-provider="${escapeHTML(provider.id)}"
+          data-provider="${escapeHTML(String(provider.id || ""))}"
         >
 
           <div class="provider-card-top">
 
             <div class="provider-image">
               <img
-                src="${escapeHTML(provider.image)}"
-                alt="${escapeHTML(provider.name)}"
+                src="${escapeHTML(provider.image || "")}"
+                alt="${escapeHTML(provider.name || "")}"
                 onerror="imageFallback(this)"
               >
             </div>
@@ -1584,8 +1826,11 @@ function renderProviders(providers = []) {
             <div class="provider-info">
 
               <div class="provider-name-row">
-                <h3>${escapeHTML(provider.name)}</h3>
+
+                <h3>${escapeHTML(provider.name || "नाम उपलब्ध नहीं")}</h3>
+
                 ${DEMO_LABEL}
+
               </div>
 
               <p class="provider-category">
@@ -1596,13 +1841,18 @@ function renderProviders(providers = []) {
 
               <p class="provider-address">
                 <i class="fa-solid fa-location-dot"></i>
-                <span>${escapeHTML(provider.address || "पता उपलब्ध नहीं है।")}</span>
+                <span>
+                  ${escapeHTML(provider.address || "पता उपलब्ध नहीं है।")}
+                </span>
               </p>
 
               <div class="provider-description-wrap">
 
                 <p class="provider-description">
-                  ${escapeHTML(provider.description || "इस सेवा की विस्तृत जानकारी जल्द उपलब्ध होगी।")}
+                  ${escapeHTML(
+                    provider.description ||
+                    "इस सेवा की विस्तृत जानकारी जल्द उपलब्ध होगी।"
+                  )}
                 </p>
 
                 <button
@@ -1617,6 +1867,7 @@ function renderProviders(providers = []) {
               </div>
 
             </div>
+
           </div>
 
           <div class="provider-actions">
@@ -1627,7 +1878,7 @@ function renderProviders(providers = []) {
                   <a
                     class="call-provider"
                     href="tel:${escapeHTML(provider.phone)}"
-                    aria-label="Call ${escapeHTML(provider.name)}"
+                    aria-label="Call ${escapeHTML(provider.name || "Provider")}"
                   >
                     <i class="fa-solid fa-phone"></i>
                     CALL ME
@@ -1651,41 +1902,58 @@ function renderProviders(providers = []) {
 
   // Description overflow check
   $$(".provider-card", container).forEach(card => {
+
     const description = $(".provider-description", card);
     const readMore = $(".read-more-inline", card);
 
     if (!description || !readMore) return;
 
     requestAnimationFrame(() => {
+
       const needsReadMore =
         description.scrollHeight > description.clientHeight + 2;
 
       readMore.hidden = !needsReadMore;
+
     });
 
     readMore.addEventListener("click", () => {
+
       const expanded = description.classList.toggle("expanded");
 
       readMore.textContent = expanded
         ? "Read Less"
         : "Read More";
 
-      readMore.setAttribute("aria-expanded", String(expanded));
+      readMore.setAttribute(
+        "aria-expanded",
+        String(expanded)
+      );
+
     });
+
   });
 
-  // Open full person details by clicking the profile area
+  // Open full provider details by clicking profile area
   $$(".provider-card-top", container).forEach(profileArea => {
+
     profileArea.style.cursor = "pointer";
 
-    profileArea.addEventListener("click", () => {
+    profileArea.addEventListener("click", event => {
+
+      // Ignore clicks on Read More button
+      if (event.target.closest(".read-more-inline")) return;
+
       const card = profileArea.closest(".provider-card");
 
       if (card) {
         openProvider(card.dataset.provider);
       }
+
     });
+
   });
+
 }
 
 

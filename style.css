@@ -2873,3 +2873,163 @@ header,
   }
 
 }
+
+/* subcategorery banner h2 animation,styling */
+.category-banner-content {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 2;
+}
+
+.category-banner-content h2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  padding: 8px 17px;
+
+  background: #f8f1e7;
+  color: #244d3a;
+
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+
+  border-radius: 50px;
+  border: 1px solid rgba(184, 148, 86, 0.45);
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+
+  animation: categoryChipReveal 1.2s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes categoryChipReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* category subcategory totl  */
+.category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.category-heading-info {
+  min-width: 0;
+}
+
+.category-heading-info > span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #b89456;
+  margin-bottom: 4px;
+}
+
+.category-heading-info h2 {
+  margin: 0;
+  color: #244d3a;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+#subcategoryCount {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  background: #f8f1e7;
+  color: #244d3a;
+  border: 1px solid rgba(184, 148, 86, 0.45);
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+/* subcategory ke anad person */
+
+
+/* =========================================================
+   APNA GAON — SUBCATEGORY PROVIDER COUNT
+   Safe CSS — Existing UI Preserved
+========================================================= */
+
+/* Subcategory banner */
+#subcategoryScreen .subcategory-banner {
+  position: relative;
+}
+
+/* Provider count badge */
+#subcategoryScreen .subcategory-provider-count {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-width: 48px;
+  height: 32px;
+  padding: 0 12px;
+
+  background: #244d3a;
+  color: #f8f1e7;
+
+  border: 1px solid #b89456;
+  border-radius: 50px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+
+  box-shadow: 0 3px 12px rgba(36, 77, 58, 0.16);
+
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Users icon */
+#subcategoryScreen .subcategory-provider-count i {
+  color: #b89456;
+  font-size: 12px;
+}
+
+/* Count number */
+#subcategoryScreen .subcategory-provider-count span {
+  color: #f8f1e7;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile adjustment */
+@media (max-width: 480px) {
+
+  #subcategoryScreen .subcategory-provider-count {
+    top: 10px;
+    right: 10px;
+
+    min-width: 44px;
+    height: 30px;
+    padding: 0 10px;
+
+    font-size: 12px;
+  }
+
+}
+
