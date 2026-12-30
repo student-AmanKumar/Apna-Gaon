@@ -3100,3 +3100,71 @@ color:wheat;
   outline: 3px solid rgba(184, 148, 86, 0.4);
   outline-offset: 4px;
 }
+/* remove white space from gaon details category */
+/* VILLAGE DETAILS — REMOVE TOP WHITE SPACE */
+
+#villageDetailsScreen {
+  display: none;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+#villageDetailsScreen.active {
+  display: block !important;
+}
+
+#villageDetailsScreen .village-details-page {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 0 35px;
+  position: relative;
+  top: 0;
+}
+
+#villageDetailsScreen .village-details-header {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  transform: none;
+}
+
+#villageDetailsScreen .village-hero {
+  margin-top: 12px;
+}
+
+#villageDetailsScreen[hidden] {
+  display: none !important;
+}
+/* VILLAGE DETAILS APP SCREEN FIX */
+
+#villageDetailsScreen.app-screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #f8f1e7;
+}
+
+#villageDetailsScreen .village-details-page {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0 0 35px;
+}
+
+#villageDetailsScreen .village-details-header {
+  top: 0;
+  margin-top: 0;
+}
