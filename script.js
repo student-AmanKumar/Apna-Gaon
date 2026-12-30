@@ -579,9 +579,9 @@ const villageData = {
   subcategories: [
 
     {
-      id: "drivers",
-      name: "ड्राइवर",
-      image: "imgs/1.jpeg",
+      id: "Bike",
+      name: "Bike बाइक भाड़ा",
+      image: "Transport/1.jpeg",
       providers: [
         ["p501", "डेमो ड्राइवर 01", "कार और अन्य वाहनों की ड्राइविंग सेवा।"],
         ["p502", "डेमो ड्राइवर 02", "निजी एवं पारिवारिक यात्रा के लिए ड्राइवर।"]
@@ -589,9 +589,9 @@ const villageData = {
     },
 
     {
-      id: "mechanic",
-      name: "मैकेनिक",
-      image: "imgs/2.jpeg",
+      id: "Auto",
+      name: "Auto ई-रिक्शा",
+      image: "Transport/2.jpeg",
       providers: [
         ["p503", "डेमो मैकेनिक 01", "वाहनों की मरम्मत और सर्विसिंग।"],
         ["p504", "डेमो मैकेनिक 02", "कार और बाइक रिपेयरिंग।"]
@@ -599,9 +599,9 @@ const villageData = {
     },
 
     {
-      id: "vehicle-rental",
-      name: "वाहन किराये पर",
-      image: "imgs/3.jpeg",
+      id: "Car",
+      name: "Car बोलेरो-कार",
+      image: "Transport/3.jpeg",
       providers: [
         ["p505", "डेमो वाहन सेवा 01", "यात्रा के लिए वाहन किराये पर।"],
         ["p506", "डेमो वाहन सेवा 02", "स्थानीय और बाहरी यात्रा की सुविधा।"]
@@ -609,9 +609,9 @@ const villageData = {
     },
 
     {
-      id: "car-rental",
-      name: "कार सेवा",
-      image: "imgs/1.jpeg",
+      id: "Picup",
+      name: "Picup माल ढुलाई",
+      image: "Transport/4.jpeg",
       providers: [
         ["p507", "डेमो कार सेवा 01", "कार बुकिंग और यात्रा सुविधा।"],
         ["p508", "डेमो कार सेवा 02", "स्थानीय एवं लंबी दूरी की यात्रा।"]
@@ -619,9 +619,9 @@ const villageData = {
     },
 
     {
-      id: "tractor-transport",
-      name: "ट्रैक्टर ट्रॉली",
-      image: "imgs/2.jpeg",
+      id: "Tractor",
+      name: "Tractor ट्रैक्टर",
+      image: "Transport/5.jpeg",
       providers: [
         ["p509", "डेमो ट्रॉली सेवा 01", "मिट्टी, ईंट और निर्माण सामग्री ढुलाई।"],
         ["p510", "डेमो ट्रॉली सेवा 02", "कृषि एवं अन्य सामान की ढुलाई।"]
@@ -629,9 +629,9 @@ const villageData = {
     },
 
     {
-      id: "e-rickshaw",
-      name: "ई-रिक्शा",
-      image: "imgs/3.jpeg",
+      id: "Daily",
+      name: " सवारी गाड़ी Daily",
+      image: "Transport/6.jpeg",
       providers: [
         ["p511", "डेमो ई-रिक्शा 01", "गाँव और आसपास आने-जाने की सुविधा।"],
         ["p512", "डेमो ई-रिक्शा 02", "स्थानीय सवारी सेवा।"]
@@ -639,9 +639,9 @@ const villageData = {
     },
 
     {
-      id: "auto-rickshaw",
-      name: "ऑटो रिक्शा",
-      image: "imgs/1.jpeg",
+      id: "JCB",
+      name: "JCB जेसीबी",
+      image: "Transport/7.jpeg",
       providers: [
         ["p513", "डेमो ऑटो सेवा 01", "स्थानीय आवागमन की सुविधा।"],
         ["p514", "डेमो ऑटो सेवा 02", "बाजार और आसपास की सवारी।"]
@@ -649,9 +649,9 @@ const villageData = {
     },
 
     {
-      id: "bike-service",
-      name: "बाइक मैकेनिक",
-      image: "imgs/2.jpeg",
+      id: "Dumper",
+      name: "Dumper डंपर ट्रक",
+      image: "Transport/8.jpeg",
       providers: [
         ["p515", "डेमो बाइक मैकेनिक 01", "मोटरसाइकिल की मरम्मत।"],
         ["p516", "डेमो बाइक मैकेनिक 02", "बाइक सर्विसिंग और रिपेयरिंग।"]
@@ -659,9 +659,9 @@ const villageData = {
     },
 
     {
-      id: "puncture",
-      name: "टायर पंचर",
-      image: "imgs/3.jpeg",
+      id: "New Vehicle",
+      name: "New Vehicle शोरूम",
+      image: "Transport/9.jpeg",
       providers: [
         ["p517", "डेमो पंचर सेवा 01", "बाइक और कार के टायर की मरम्मत।"],
         ["p518", "डेमो पंचर सेवा 02", "टायर पंचर और हवा भरने की सुविधा।"]
@@ -669,9 +669,9 @@ const villageData = {
     },
 
     {
-      id: "loading",
-      name: "लोडिंग वाहन",
-      image: "imgs/1.jpeg",
+      id: "Repair",
+      name: "Repair रिपेयरिंग",
+      image: "Transport/10.jpeg",
       providers: [
         ["p519", "डेमो लोडिंग सेवा 01", "सामान ढुलाई के लिए लोडिंग वाहन।"],
         ["p520", "डेमो लोडिंग सेवा 02", "घरेलू और व्यावसायिक सामान की ढुलाई।"]
@@ -680,23 +680,15 @@ const villageData = {
 
     {
       id: "bus-service",
-      name: "बस एवं यात्रा",
-      image: "imgs/2.jpeg",
+      name: "Driver ड्राइवर",
+      image: "Transport/11.jpeg",
       providers: [
         ["p521", "डेमो बस सेवा 01", "यात्रा और बस सुविधा की जानकारी।"],
         ["p522", "डेमो बस सेवा 02", "स्थानीय एवं बाहरी यात्रा।"]
       ]
     },
 
-    {
-      id: "vehicle-washing",
-      name: "वाहन धुलाई",
-      image: "imgs/3.jpeg",
-      providers: [
-        ["p523", "डेमो धुलाई सेवा 01", "कार और बाइक की धुलाई।"],
-        ["p524", "डेमो धुलाई सेवा 02", "वाहनों की सफाई और देखभाल।"]
-      ]
-    }
+    
 
   ].map(sub => ({
     ...sub,
@@ -5275,7 +5267,6 @@ if (document.readyState === "loading") {
   }
 
 })();
-
 
 // my profile category
 
