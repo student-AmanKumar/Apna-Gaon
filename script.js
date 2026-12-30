@@ -1695,6 +1695,16 @@ const villageData = {
     }
   ]
 },
+
+// add profile
+{
+  id: "my-profile",
+  name: "मेरी प्रोफाइल",
+  icon: "fa-user",
+  description: "अपनी प्रोफाइल और जानकारी",
+  image: "imgs/5.jpeg",
+  subcategories: []
+},
     
 
 {
@@ -1706,6 +1716,8 @@ const villageData = {
   subcategories: []
 }
   ],
+  
+  
 
   
   notifications: [
@@ -5298,5 +5310,371 @@ if (document.readyState === "loading") {
   } else {
     initializeVillageDetails();
   }
+
+})();
+
+
+// my profile category
+
+/* =====================================================
+   APNA GAON — MY PROFILE
+===================================================== */
+
+(function () {
+  "use strict";
+
+  const profile = {
+    name: "अमन कुमार",
+    role: "Web Developer & Digital Creator",
+    image: "me.png",
+    village: "भमौरी खुर्द, अलीगढ़, उत्तर प्रदेश",
+
+    message:
+      "यह एक छोटा सा प्रयास है, अपने गाँव और अपनी पहचान को डिजिटल रूप में आप सभी तक पहुँचाने का।",
+
+    portfolio:
+      "https://student-amankumar.github.io/aman-digital-space/",
+
+    linkedin:
+      "https://www.linkedin.com/in/aman-kumar-462a21316/",
+
+      github:
+      "#"
+  };
+
+  function createProfileScreen() {
+
+    if (document.getElementById("myProfileScreen")) return;
+
+    const screen = document.createElement("section");
+    screen.className = "app-screen";
+    screen.id = "myProfileScreen";
+
+    screen.innerHTML = `
+
+      <div class="aman-mini-profile">
+
+        <!-- HEADER -->
+
+        <header class="aman-mini-header">
+
+          <button type="button" id="myProfileBack">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <h2>मेरी प्रोफाइल</h2>
+
+          <i class="fa-solid fa-user"></i>
+
+        </header>
+
+        <!-- PROFILE -->
+
+        <main class="aman-mini-content">
+
+          <div class="aman-mini-photo">
+
+            <img
+              src="${profile.image}"
+              alt="${profile.name}"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+
+            <div class="aman-mini-fallback">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+          </div>
+
+          <span class="aman-mini-label">
+            A LITTLE INTRODUCTION
+          </span>
+
+          <h1>${profile.name}</h1>
+
+          <h3>${profile.role}</h3>
+
+          <p class="aman-mini-location">
+            <i class="fa-solid fa-location-dot"></i>
+            ${profile.village}
+          </p>
+
+          <div class="aman-mini-divider"></div>
+
+          <p class="aman-mini-message">
+            ${profile.message}
+          </p>
+
+          <!-- LINKS -->
+
+          <div class="aman-mini-links">
+
+            <a href="${profile.portfolio}"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <i class="fa-solid fa-globe"></i>
+              <span>My Portfolio</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+            </a>
+
+            <a href="${profile.linkedin}"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <i class="fa-brands fa-linkedin-in"></i>
+              <span>LinkedIn</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+            </a>
+
+             <a href="${profile.github}"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <i class="fa-brands fa-github"></i>
+              <span>Github</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+            </a>
+
+          </div>
+
+          <div class="aman-mini-footer">
+            <span>APNA GAON</span>
+            <p>एक छोटा प्रयास • एक अपनी पहचान</p>
+          </div>
+
+        </main>
+
+      </div>
+    `;
+
+    document.body.appendChild(screen);
+
+    document.getElementById("myProfileBack")
+      .addEventListener("click", goBack);
+  }
+
+  /* PROFILE CSS */
+
+  function addProfileCSS() {
+
+    if (document.getElementById("myProfileMiniCSS")) return;
+
+    const style = document.createElement("style");
+    style.id = "myProfileMiniCSS";
+
+    style.textContent = `
+
+      #myProfileScreen {
+        background: #f8f1e7;
+        color: #244d3a;
+        overflow-x: hidden;
+      }
+
+      .aman-mini-profile {
+        max-width: 650px;
+        min-height: 100%;
+        margin: auto;
+      }
+
+      .aman-mini-header {
+        height: 62px;
+        padding: 0 18px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-bottom: 1px solid rgba(36,77,58,.12);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #f8f1e7;
+      }
+
+      .aman-mini-header button {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(36,77,58,.2);
+        background: transparent;
+        color: #244d3a;
+        cursor: pointer;
+      }
+
+      .aman-mini-header h2 {
+        flex: 1;
+        font-size: 17px;
+        margin: 0;
+        font-weight: 800;
+      }
+
+      .aman-mini-header > i {
+        color: #b89456;
+      }
+
+      .aman-mini-content {
+        padding: 45px 24px 30px;
+        text-align: center;
+      }
+
+      .aman-mini-photo {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 20px;
+        padding: 4px;
+        border: 1px solid #b89456;
+        border-radius: 50%;
+        position: relative;
+      }
+
+      .aman-mini-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+      }
+
+      .aman-mini-fallback {
+        display: none;
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        background: #244d3a;
+        color: #f8f1e7;
+        place-items: center;
+        font-size: 35px;
+      }
+
+      .aman-mini-label {
+        color: #b89456;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 3px;
+      }
+
+      .aman-mini-content h1 {
+        font-family: Georgia, serif;
+        font-size: 34px;
+        margin: 10px 0 5px;
+      }
+
+      .aman-mini-content h3 {
+        font-size: 13px;
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .aman-mini-location {
+        font-size: 11px;
+        color: #96846a;
+        margin-top: 12px;
+      }
+
+      .aman-mini-location i {
+        color: #b89456;
+        margin-right: 5px;
+      }
+
+      .aman-mini-divider {
+        width: 45px;
+        height: 1px;
+        background: #b89456;
+        margin: 25px auto;
+      }
+
+      .aman-mini-message {
+        max-width: 390px;
+        margin: 0 auto;
+        color: #786f61;
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .aman-mini-links {
+        max-width: 380px;
+        margin: 27px auto 0;
+        text-align: left;
+      }
+
+      .aman-mini-links a {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 15px 5px;
+        text-decoration: none;
+        color: #244d3a;
+        border-bottom: 1px solid rgba(36,77,58,.13);
+      }
+
+      .aman-mini-links a > i:first-child {
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        background: rgba(184,148,86,.15);
+        border-radius: 50%;
+        color: #947746;
+      }
+
+      .aman-mini-links a span {
+        flex: 1;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .aman-mini-links a > i:last-child {
+        font-size: 11px;
+        color: #b89456;
+      }
+
+      .aman-mini-footer {
+        margin-top: 45px;
+      }
+
+      .aman-mini-footer span {
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: #b89456;
+        font-weight: 800;
+      }
+
+      .aman-mini-footer p {
+        font-size: 10px;
+        color: #96846a;
+        margin-top: 8px;
+      }
+
+      @media(max-width:480px) {
+        .aman-mini-content {
+          padding-top: 35px;
+        }
+      }
+
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  /* CATEGORY CONNECTION */
+
+  const previousOpenCategory = window.openCategory;
+
+  window.openCategory = function (categoryId) {
+
+    if (categoryId === "my-profile") {
+      createProfileScreen();
+      addProfileCSS();
+      showScreen("myProfileScreen");
+      return;
+    }
+
+    if (typeof previousOpenCategory === "function") {
+      return previousOpenCategory.apply(this, arguments);
+    }
+  };
+
+  addProfileCSS();
 
 })();
