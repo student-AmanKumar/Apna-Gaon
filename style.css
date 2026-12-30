@@ -2986,7 +2986,7 @@ header,
   height: 32px;
   padding: 0 12px;
 
-  background: #244d3a;
+  background: #35493f;
   color: #f8f1e7;
 
   border: 1px solid #b89456;
@@ -3032,4 +3032,10 @@ header,
   }
 
 }
-
+/* add available word */
+#subcategoryScreen .subcategory-provider-count small {
+  font-size: 10px;
+  font-weight: 500;
+color:wheat;
+  opacity: 0.85;
+}

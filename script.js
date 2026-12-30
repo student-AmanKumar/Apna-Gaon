@@ -308,7 +308,7 @@ const villageData = {
       providers: [
         {
           id: "p201",
-          name: "डेमो शिक्षक 01",
+          name: "Aman Yadav",
           image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
           address: "डेमो पता, भमौरी खुर्द",
           phone: "",
@@ -317,7 +317,7 @@ const villageData = {
         },
         {
           id: "p202",
-          name: "डेमो शिक्षक 02",
+          name: "Ram",
           image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
           address: "डेमो पता, भमौरी खुर्द",
           phone: "",
@@ -1543,7 +1543,7 @@ function openCategory(categoryId) {
   const subcategoryCount = document.getElementById("subcategoryCount");
 
   if (subcategoryCount) {
-    subcategoryCount.textContent = `${totalSubcategories} Available `;
+    subcategoryCount.textContent = `${totalSubcategories} Available / उपलब्ध `;
   }
 
   /* =========================================
