@@ -567,44 +567,7 @@ const villageData = {
   }))
 },
 
-    {
-      id: "shops",
-      name: "दुकानें एवं बाजार",
-      icon: "fa-shop",
-      description: "दुकान और खरीदारी से जुड़ी जानकारी",
-      image: "imgs/1.jpeg",
-      subcategories: [
-        {
-          id: "grocery",
-          name: "किराना स्टोर",
-          image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=80",
-          providers: [
-            {
-              id: "p401",
-              name: "डेमो किराना दुकान 01",
-              image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=500&q=80",
-              address: "डेमो पता, भमौरी खुर्द",
-              phone: "",
-              description: "किराना स्टोर की डेमो प्रोफाइल। दुकान का वास्तविक नाम, सामान और समय बाद में अपडेट करें।",
-              availability: "डेमो जानकारी — पुष्टि आवश्यक।"
-            }
-          ]
-        },
-        {
-          id: "clothing",
-          name: "कपड़ों की दुकान",
-          image: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=500&q=80",
-          providers: []
-        },
-        {
-          id: "electronics",
-          name: "इलेक्ट्रॉनिक्स",
-          image: "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=500&q=80",
-          providers: []
-        }
-      ]
-    },
-
+    
     // 6 Transport
     {
   id: "transport",
@@ -1702,7 +1665,7 @@ const villageData = {
   name: "मेरी प्रोफाइल",
   icon: "fa-user",
   description: "अपनी प्रोफाइल और जानकारी",
-  image: "imgs/5.jpeg",
+  image: "imgs/about.png",
   subcategories: []
 },
     
