@@ -297,7 +297,7 @@ const villageData = {
   name: "",
   icon: "fa-graduation-cap",
   description: "शिक्षा और पढ़ाई से जुड़ी जानकारी",
-  image: "imgs/7.jpeg",
+  image: "imgs/1.jpeg",
 
   subcategories: [
 
@@ -439,14 +439,14 @@ const villageData = {
   name: "स्वास्थ्य",
   icon: "fa-heart-pulse",
   description: "स्वास्थ्य और देखभाल से जुड़ी सेवाएँ",
-  image: "imgs/5.jpeg",
+  image: "imgs/1.jpeg",
 
   subcategories: [
 
     {
       id: "doctors",
       name: "डॉक्टर एवं चिकित्सक",
-      image: "imgs/1.jpeg",
+      image: "Doctor/1.jpeg",
       providers: [
         ["p301", "डेमो चिकित्सक 01", "चिकित्सा परामर्श से जुड़ी जानकारी।"],
         ["p302", "डेमो चिकित्सक 02", "सामान्य स्वास्थ्य परामर्श।"]
@@ -456,7 +456,7 @@ const villageData = {
     {
       id: "medical",
       name: "मेडिकल स्टोर",
-      image: "imgs/2.jpeg",
+      image: "Doctor/2.jpeg",
       providers: [
         ["p303", "डेमो मेडिकल स्टोर 01", "दवाइयों और स्वास्थ्य उत्पादों की जानकारी।"],
         ["p304", "डेमो मेडिकल स्टोर 02", "मेडिकल सामग्री की उपलब्धता।"]
@@ -466,7 +466,7 @@ const villageData = {
     {
       id: "healthcare",
       name: "स्वास्थ्य सेवाएँ",
-      image: "imgs/3.jpeg",
+      image: "Doctor/3.jpeg",
       providers: [
         ["p305", "डेमो स्वास्थ्य सेवा 01", "सामान्य स्वास्थ्य देखभाल।"],
         ["p306", "डेमो स्वास्थ्य सेवा 02", "घरेलू स्वास्थ्य सहायता।"]
@@ -476,7 +476,7 @@ const villageData = {
     {
       id: "nursing",
       name: "नर्सिंग सेवा",
-      image: "imgs/1.jpeg",
+      image: "Doctor/4.jpeg",
       providers: [
         ["p307", "डेमो नर्सिंग सेवा 01", "नर्सिंग और देखभाल संबंधी सेवाएँ।"],
         ["p308", "डेमो नर्सिंग सेवा 02", "मरीजों की देखभाल।"]
@@ -486,7 +486,7 @@ const villageData = {
     {
       id: "ambulance",
       name: "एम्बुलेंस सेवा",
-      image: "imgs/2.jpeg",
+      image: "Doctor/5.jpeg",
       providers: [
         ["p309", "डेमो एम्बुलेंस सेवा 01", "आपातकालीन परिवहन की जानकारी।"],
         ["p310", "डेमो एम्बुलेंस सेवा 02", "मरीजों के परिवहन की सुविधा।"]
@@ -496,7 +496,7 @@ const villageData = {
     {
       id: "lab",
       name: "जाँच एवं पैथोलॉजी",
-      image: "imgs/3.jpeg",
+      image: "Doctor/6.jpeg",
       providers: [
         ["p311", "डेमो पैथोलॉजी 01", "खून और अन्य जाँच की जानकारी।"],
         ["p312", "डेमो पैथोलॉजी 02", "लैब जाँच संबंधी सेवाएँ।"]
@@ -506,7 +506,7 @@ const villageData = {
     {
       id: "dental",
       name: "दंत चिकित्सक",
-      image: "imgs/1.jpeg",
+      image: "Doctor/7.jpeg",
       providers: [
         ["p313", "डेमो दंत चिकित्सक 01", "दाँतों की जाँच और देखभाल।"],
         ["p314", "डेमो दंत चिकित्सक 02", "दंत चिकित्सा संबंधी जानकारी।"]
@@ -516,7 +516,7 @@ const villageData = {
     {
       id: "eye-care",
       name: "आँखों की जाँच",
-      image: "imgs/2.jpeg",
+      image: "Doctor/8.jpeg",
       providers: [
         ["p315", "डेमो नेत्र सेवा 01", "आँखों की जाँच संबंधी जानकारी।"],
         ["p316", "डेमो नेत्र सेवा 02", "नेत्र देखभाल सेवाएँ।"]
@@ -526,7 +526,7 @@ const villageData = {
     {
       id: "physiotherapy",
       name: "फिजियोथेरेपी",
-      image: "imgs/3.jpeg",
+      image: "Doctor/9.jpeg",
       providers: [
         ["p317", "डेमो फिजियोथेरेपी 01", "शारीरिक व्यायाम और पुनर्वास सेवाएँ।"],
         ["p318", "डेमो फिजियोथेरेपी 02", "शारीरिक गतिविधि और देखभाल।"]
@@ -536,7 +536,7 @@ const villageData = {
     {
       id: "veterinary",
       name: "पशु चिकित्सक",
-      image: "imgs/1.jpeg",
+      image: "Doctor/10.jpeg",
       providers: [
         ["p319", "डेमो पशु चिकित्सक 01", "पशुओं के स्वास्थ्य और देखभाल की जानकारी।"],
         ["p320", "डेमो पशु चिकित्सक 02", "पशु चिकित्सा संबंधी सेवाएँ।"]
@@ -546,7 +546,7 @@ const villageData = {
     {
       id: "health-worker",
       name: "आशा एवं स्वास्थ्य कार्यकर्ता",
-      image: "imgs/2.jpeg",
+      image: "Doctor/11.jpeg",
       providers: [
         ["p321", "डेमो स्वास्थ्य कार्यकर्ता 01", "स्वास्थ्य जागरूकता और सहायता।"],
         ["p322", "डेमो स्वास्थ्य कार्यकर्ता 02", "सामुदायिक स्वास्थ्य संबंधी जानकारी।"]
@@ -574,7 +574,7 @@ const villageData = {
   name: "वाहन एवं परिवहन",
   icon: "fa-car",
   description: "आवागमन और वाहन सेवाएँ",
-  image: "imgs/3.jpeg",
+  image: "imgs/1.jpeg",
 
   subcategories: [
 
@@ -715,14 +715,14 @@ const villageData = {
   name: "KIsan मंडी",
   icon: "fa-tractor",
   description: "किसानों और कृषि सेवाओं से जुड़ी जानकारी",
-  image: "imgs/2.jpeg",
+  image: "imgs/1.jpeg",
 
   subcategories: [
 
     {
       id: "tractor",
       name: "ट्रैक्टर",
-      image: "imgs/1.jpeg",
+      image: "Farmers/1.jpeg",
       providers: [
         ["p701", "डेमो ट्रैक्टर सेवा 01", "खेत की जुताई और कृषि कार्य।"],
         ["p702", "डेमो ट्रैक्टर सेवा 02", "ट्रैक्टर किराये पर उपलब्ध।"]
@@ -736,7 +736,7 @@ const villageData = {
     {
       id: "harvester",
       name: "हार्वेस्टर",
-      image: "imgs/2.jpeg",
+      image: "Farmers/2.jpeg",
       providers: [
         ["p703", "डेमो हार्वेस्टर सेवा 01", "फसल कटाई की सुविधा।"],
         ["p704", "डेमो हार्वेस्टर सेवा 02", "गेहूँ और धान की कटाई।"]
@@ -750,7 +750,7 @@ const villageData = {
     {
       id: "agriculture-equipment",
       name: "कृषि उपकरण",
-      image: "imgs/3.jpeg",
+      image: "Farmers/3.jpeg",
       providers: [
         ["p705", "डेमो कृषि उपकरण 01", "खेती के उपकरण और मशीनरी।"],
         ["p706", "डेमो कृषि उपकरण 02", "कृषि उपकरण किराये पर उपलब्ध।"]
@@ -764,7 +764,7 @@ const villageData = {
     {
       id: "rotavator",
       name: "रोटावेटर",
-      image: "imgs/1.jpeg",
+      image: "Farmers/4.jpeg",
       providers: [
         ["p707", "डेमो रोटावेटर सेवा 01", "खेत की मिट्टी तैयार करना।"],
         ["p708", "डेमो रोटावेटर सेवा 02", "रोटावेटर किराये पर उपलब्ध।"]
@@ -778,7 +778,7 @@ const villageData = {
     {
       id: "seed",
       name: "बीज विक्रेता",
-      image: "imgs/2.jpeg",
+      image: "Farmers/5.jpeg",
       providers: [
         ["p709", "डेमो बीज विक्रेता 01", "फसलों के बीज की जानकारी।"],
         ["p710", "डेमो बीज विक्रेता 02", "कृषि बीज उपलब्धता की जानकारी।"]
@@ -792,7 +792,7 @@ const villageData = {
     {
       id: "fertilizer",
       name: "खाद एवं उर्वरक",
-      image: "imgs/3.jpeg",
+      image: "Farmers/6.jpeg",
       providers: [
         ["p711", "डेमो खाद विक्रेता 01", "खाद और उर्वरक की जानकारी।"],
         ["p712", "डेमो खाद विक्रेता 02", "कृषि उर्वरक उपलब्धता।"]
@@ -806,7 +806,7 @@ const villageData = {
     {
       id: "spraying",
       name: "दवा छिड़काव",
-      image: "imgs/1.jpeg",
+      image: "Farmers/7.jpeg",
       providers: [
         ["p713", "डेमो छिड़काव सेवा 01", "फसलों में दवा छिड़काव।"],
         ["p714", "डेमो छिड़काव सेवा 02", "स्प्रे मशीन से छिड़काव।"]
@@ -820,7 +820,7 @@ const villageData = {
     {
       id: "agriculture-labour",
       name: "कृषि मजदूर",
-      image: "imgs/2.jpeg",
+      image: "Farmers/8.jpeg",
       providers: [
         ["p715", "डेमो कृषि मजदूर 01", "खेतों में कृषि कार्य के लिए मजदूर।"],
         ["p716", "डेमो कृषि मजदूर 02", "बुवाई और कटाई में सहायता।"]
@@ -844,14 +844,14 @@ const villageData = {
   name: "कानूनी सेवाएँ एवं वकील",
   icon: "fa-scale-balanced",
   description: "कानूनी सलाह और वकालत से जुड़ी सेवाएँ",
-  image: "imgs/6.jpeg",
+  image: "imgs/1.jpeg",
 
   subcategories: [
 
     {
       id: "advocate",
       name: "वकील एवं अधिवक्ता",
-      image: "imgs/1.jpeg",
+      image: "Property/1.jpeg",
       providers: [
         ["p901", "डेमो अधिवक्ता 01", "सामान्य कानूनी परामर्श।"],
         ["p902", "डेमो अधिवक्ता 02", "कानूनी मामलों से जुड़ी जानकारी।"]
@@ -861,7 +861,7 @@ const villageData = {
     {
       id: "civil-lawyer",
       name: "सिविल वकील",
-      image: "imgs/2.jpeg",
+      image: "Property/2.jpeg",
       providers: [
         ["p903", "डेमो सिविल वकील 01", "संपत्ति और नागरिक विवाद संबंधी मामले।"],
         ["p904", "डेमो सिविल वकील 02", "सिविल मामलों में कानूनी सहायता।"]
@@ -871,7 +871,7 @@ const villageData = {
     {
       id: "criminal-lawyer",
       name: "आपराधिक वकील",
-      image: "imgs/3.jpeg",
+      image: "Property/3.jpeg",
       providers: [
         ["p905", "डेमो आपराधिक वकील 01", "आपराधिक मामलों से जुड़ी कानूनी सहायता।"],
         ["p906", "डेमो आपराधिक वकील 02", "आपराधिक कानून संबंधी परामर्श।"]
@@ -881,7 +881,7 @@ const villageData = {
     {
       id: "land-lawyer",
       name: "भूमि एवं संपत्ति वकील",
-      image: "imgs/1.jpeg",
+      image: "Property/4.jpeg",
       providers: [
         ["p907", "डेमो भूमि वकील 01", "जमीन और संपत्ति विवाद संबंधी मामले।"],
         ["p908", "डेमो भूमि वकील 02", "संपत्ति से जुड़े कानूनी दस्तावेज।"]
@@ -891,7 +891,7 @@ const villageData = {
     {
       id: "family-lawyer",
       name: "पारिवारिक वकील",
-      image: "imgs/2.jpeg",
+      image: "Property/5.jpeg",
       providers: [
         ["p909", "डेमो पारिवारिक वकील 01", "पारिवारिक विवाद संबंधी कानूनी सहायता।"],
         ["p910", "डेमो पारिवारिक वकील 02", "पारिवारिक कानून संबंधी परामर्श।"]
@@ -901,7 +901,7 @@ const villageData = {
     {
       id: "document-writer",
       name: "दस्तावेज लेखक",
-      image: "imgs/3.jpeg",
+      image: "Property/6.jpeg",
       providers: [
         ["p911", "डेमो दस्तावेज लेखक 01", "कानूनी दस्तावेज तैयार करने की जानकारी।"],
         ["p912", "डेमो दस्तावेज लेखक 02", "आवेदन और अनुबंध लेखन।"]
@@ -911,22 +911,14 @@ const villageData = {
     {
       id: "notary",
       name: "नोटरी एवं शपथ पत्र",
-      image: "imgs/1.jpeg",
+      image: "Property/7.jpeg",
       providers: [
         ["p913", "डेमो नोटरी सेवा 01", "नोटरी और शपथ पत्र संबंधी जानकारी।"],
         ["p914", "डेमो नोटरी सेवा 02", "दस्तावेज सत्यापन संबंधी सेवाएँ।"]
       ]
     },
 
-    {
-      id: "legal-advice",
-      name: "कानूनी सलाह",
-      image: "imgs/2.jpeg",
-      providers: [
-        ["p915", "डेमो कानूनी सलाहकार 01", "सामान्य कानूनी जानकारी और मार्गदर्शन।"],
-        ["p916", "डेमो कानूनी सलाहकार 02", "कानूनी प्रक्रिया संबंधी जानकारी।"]
-      ]
-    }
+   
 
   ].map(sub => ({
     ...sub,
@@ -952,14 +944,14 @@ const villageData = {
   name: "राशन एवं खाद्य सामग्री",
   icon: "fa-basket-shopping",
   description: "राशन, किराना और खाद्य सामग्री से जुड़ी दुकानें",
-  image: "imgs/7.jpeg",
+  image: "imgs/1.jpeg",
 
   subcategories: [
 
     {
       id: "grocery",
       name: "किराना स्टोर",
-      image: "imgs/1.jpeg",
+      image: "Rasan Food/1.jpeg",
       providers: [
         ["p1001", "डेमो किराना स्टोर 01", "रोजमर्रा के घरेलू सामान और किराना।"],
         ["p1002", "डेमो किराना स्टोर 02", "घरेलू उपयोग की खाद्य सामग्री।"]
@@ -969,7 +961,7 @@ const villageData = {
     {
       id: "ration",
       name: "राशन की दुकान",
-      image: "imgs/2.jpeg",
+      image: "Rasan Food/2.jpeg",
       providers: [
         ["p1003", "डेमो राशन दुकान 01", "दाल, चावल, आटा और अन्य राशन।"],
         ["p1004", "डेमो राशन दुकान 02", "दैनिक उपयोग की राशन सामग्री।"]
@@ -979,7 +971,7 @@ const villageData = {
     {
       id: "flour-mill",
       name: "आटा चक्की",
-      image: "imgs/3.jpeg",
+      image: "Rasan Food/3.jpeg",
       providers: [
         ["p1005", "डेमो आटा चक्की 01", "गेहूँ और अन्य अनाज की पिसाई।"],
         ["p1006", "डेमो आटा चक्की 02", "आटा पिसाई की सुविधा।"]
@@ -989,7 +981,7 @@ const villageData = {
     {
       id: "dairy",
       name: "दूध एवं डेयरी",
-      image: "imgs/1.jpeg",
+      image: "Rasan Food/4.jpeg",
       providers: [
         ["p1007", "डेमो डेयरी 01", "दूध और दूध से बने उत्पाद।"],
         ["p1008", "डेमो डेयरी 02", "दही, घी और दूध की उपलब्धता।"]
@@ -999,7 +991,7 @@ const villageData = {
     {
       id: "vegetables",
       name: "फल एवं सब्जियाँ",
-      image: "imgs/2.jpeg",
+      image: "Rasan Food/5.jpeg",
       providers: [
         ["p1009", "डेमो सब्जी विक्रेता 01", "ताजी सब्जियों की उपलब्धता।"],
         ["p1010", "डेमो फल विक्रेता 02", "मौसमी फल और सब्जियाँ।"]
@@ -1009,7 +1001,7 @@ const villageData = {
     {
       id: "sweet-shop",
       name: "मिठाई की दुकान",
-      image: "imgs/3.jpeg",
+      image: "Rasan Food/6.jpeg",
       providers: [
         ["p1011", "डेमो मिठाई दुकान 01", "मिठाई और पारंपरिक पकवान।"],
         ["p1012", "डेमो मिठाई दुकान 02", "त्योहार और समारोह की मिठाइयाँ।"]
@@ -1019,7 +1011,7 @@ const villageData = {
     {
       id: "bakery",
       name: "बेकरी एवं नमकीन",
-      image: "imgs/1.jpeg",
+      image: "Rasan Food/7.jpeg",
       providers: [
         ["p1013", "डेमो बेकरी 01", "ब्रेड, बिस्कुट और बेकरी उत्पाद।"],
         ["p1014", "डेमो नमकीन दुकान 02", "नमकीन और नाश्ते की सामग्री।"]
@@ -1029,22 +1021,14 @@ const villageData = {
     {
       id: "meat-shop",
       name: "मांस एवं चिकन दुकान",
-      image: "imgs/2.jpeg",
+      image: "Rasan Food/8.jpeg",
       providers: [
         ["p1015", "डेमो खाद्य दुकान 01", "मांसाहारी खाद्य सामग्री की जानकारी।"],
         ["p1016", "डेमो खाद्य दुकान 02", "चिकन और अन्य खाद्य सामग्री।"]
       ]
     },
 
-    {
-      id: "cold-drinks",
-      name: "पेय पदार्थ एवं कोल्ड ड्रिंक",
-      image: "imgs/3.jpeg",
-      providers: [
-        ["p1017", "डेमो पेय दुकान 01", "पानी, जूस और शीतल पेय।"],
-        ["p1018", "डेमो पेय दुकान 02", "पैक्ड पेय पदार्थों की उपलब्धता।"]
-      ]
-    }
+    
 
   ].map(sub => ({
     ...sub,
@@ -1069,14 +1053,14 @@ const villageData = {
   name: "इलेक्ट्रॉनिक्स",
   icon: "fa-plug",
   description: "इलेक्ट्रॉनिक सामान और मरम्मत से जुड़ी सेवाएँ",
-  image: "imgs/8.jpeg",
+  image: "imgs/1.jpeg",
 
   subcategories: [
 
     {
       id: "electronics-shop",
       name: "इलेक्ट्रॉनिक्स दुकान",
-      image: "imgs/1.jpeg",
+      image: "Electronics/1.jpeg",
       providers: [
         ["p1101", "डेमो इलेक्ट्रॉनिक्स दुकान 01", "इलेक्ट्रॉनिक सामान और घरेलू उपकरण।"],
         ["p1102", "डेमो इलेक्ट्रॉनिक्स दुकान 02", "टीवी, म्यूजिक सिस्टम और अन्य सामान।"]
@@ -1086,7 +1070,7 @@ const villageData = {
     {
       id: "mobile-shop",
       name: "मोबाइल एवं एक्सेसरीज़",
-      image: "imgs/2.jpeg",
+      image: "Electronics/2.jpeg",
       providers: [
         ["p1103", "डेमो मोबाइल दुकान 01", "मोबाइल फोन और मोबाइल एक्सेसरीज़।"],
         ["p1104", "डेमो मोबाइल दुकान 02", "चार्जर, कवर और अन्य सामान।"]
@@ -1096,7 +1080,7 @@ const villageData = {
     {
       id: "electronic-repair",
       name: "इलेक्ट्रॉनिक मरम्मत",
-      image: "imgs/3.jpeg",
+      image: "Electronics/3.jpeg",
       providers: [
         ["p1105", "डेमो रिपेयर सेवा 01", "टीवी और इलेक्ट्रॉनिक उपकरणों की मरम्मत।"],
         ["p1106", "डेमो रिपेयर सेवा 02", "घरेलू इलेक्ट्रॉनिक सामान की मरम्मत।"]
@@ -1106,7 +1090,7 @@ const villageData = {
     {
       id: "electrical-shop",
       name: "इलेक्ट्रिकल दुकान",
-      image: "imgs/1.jpeg",
+      image: "Electronics/4.jpeg",
       providers: [
         ["p1107", "डेमो इलेक्ट्रिकल दुकान 01", "तार, स्विच और बिजली का सामान।"],
         ["p1108", "डेमो इलेक्ट्रिकल दुकान 02", "लाइट, पंखे और इलेक्ट्रिकल सामग्री।"]
@@ -1116,7 +1100,7 @@ const villageData = {
     {
       id: "appliance-repair",
       name: "घरेलू उपकरण मरम्मत",
-      image: "imgs/2.jpeg",
+      image: "Electronics/5.jpeg",
       providers: [
         ["p1109", "डेमो उपकरण मरम्मत 01", "कूलर, पंखे और वॉशिंग मशीन की मरम्मत।"],
         ["p1110", "डेमो उपकरण मरम्मत 02", "फ्रिज और अन्य घरेलू उपकरणों की मरम्मत।"]
@@ -1136,6 +1120,7 @@ const villageData = {
     }))
   }))
 },
+
 // new kpde jute fashion category
 /* =========================================================
    FASHION — कपड़े, जूते एवं फैशन
@@ -1146,14 +1131,14 @@ const villageData = {
   name: "कपड़े, जूते एवं फैशन",
   icon: "fa-shirt",
   description: "कपड़े, जूते और फैशन से जुड़ी दुकानें",
-  image: "imgs/9.jpeg",
+  image: "imgs/1.jpeg",
 
   subcategories: [
 
     {
       id: "clothing",
       name: "कपड़ों की दुकान",
-      image: "imgs/1.jpeg",
+      image: "Clothes Fashion/1.jpeg",
       providers: [
         ["p1201", "डेमो कपड़ा दुकान 01", "पुरुषों, महिलाओं और बच्चों के कपड़े।"],
         ["p1202", "डेमो कपड़ा दुकान 02", "दैनिक उपयोग और फैशन के कपड़े।"]
@@ -1163,7 +1148,7 @@ const villageData = {
     {
       id: "mens-wear",
       name: "पुरुषों के कपड़े",
-      image: "imgs/2.jpeg",
+      image: "Clothes Fashion/2.jpeg",
       providers: [
         ["p1203", "डेमो मेंस वियर 01", "शर्ट, पैंट और अन्य परिधान।"],
         ["p1204", "डेमो मेंस वियर 02", "पुरुषों के फैशन कपड़े।"]
@@ -1173,7 +1158,7 @@ const villageData = {
     {
       id: "womens-wear",
       name: "महिलाओं के कपड़े",
-      image: "imgs/3.jpeg",
+      image: "Clothes Fashion/3.jpeg",
       providers: [
         ["p1205", "डेमो लेडीज वियर 01", "साड़ी, सूट और अन्य परिधान।"],
         ["p1206", "डेमो लेडीज वियर 02", "महिलाओं के फैशन कपड़े।"]
@@ -1183,7 +1168,7 @@ const villageData = {
     {
       id: "kids-wear",
       name: "बच्चों के कपड़े",
-      image: "imgs/1.jpeg",
+      image: "Clothes Fashion/4.jpeg",
       providers: [
         ["p1207", "डेमो किड्स वियर 01", "बच्चों के कपड़े और ड्रेस।"],
         ["p1208", "डेमो किड्स वियर 02", "बच्चों के लिए रोजमर्रा के परिधान।"]
@@ -1193,7 +1178,7 @@ const villageData = {
     {
       id: "footwear",
       name: "जूते एवं चप्पल",
-      image: "imgs/2.jpeg",
+      image: "Clothes Fashion/5.jpeg",
       providers: [
         ["p1209", "डेमो फुटवियर दुकान 01", "जूते, चप्पल और सैंडल।"],
         ["p1210", "डेमो फुटवियर दुकान 02", "पुरुषों और महिलाओं के फुटवियर।"]
@@ -1203,7 +1188,7 @@ const villageData = {
     {
       id: "tailor",
       name: "दर्जी एवं सिलाई",
-      image: "imgs/3.jpeg",
+      image: "Clothes Fashion/6.jpeg",
       providers: [
         ["p1211", "डेमो दर्जी 01", "कपड़ों की सिलाई और फिटिंग।"],
         ["p1212", "डेमो दर्जी 02", "ब्लाउज, सूट और अन्य कपड़ों की सिलाई।"]
@@ -1213,7 +1198,7 @@ const villageData = {
     {
       id: "cosmetics",
       name: "कॉस्मेटिक्स एवं ब्यूटी",
-      image: "imgs/1.jpeg",
+      image: "Clothes Fashion/7.jpeg",
       providers: [
         ["p1213", "डेमो कॉस्मेटिक दुकान 01", "मेकअप और सौंदर्य उत्पाद।"],
         ["p1214", "डेमो कॉस्मेटिक दुकान 02", "ब्यूटी और पर्सनल केयर सामान।"]
@@ -1223,7 +1208,7 @@ const villageData = {
     {
       id: "fashion-accessories",
       name: "फैशन एवं एक्सेसरीज़",
-      image: "imgs/2.jpeg",
+      image: "Clothes Fashion/8.jpeg",
       providers: [
         ["p1215", "डेमो फैशन दुकान 01", "बैग, बेल्ट और फैशन एक्सेसरीज़।"],
         ["p1216", "डेमो फैशन दुकान 02", "घड़ी, चश्मे और अन्य सामान।"]
@@ -1243,6 +1228,7 @@ const villageData = {
     }))
   }))
 },
+
 // Other services category
 /* =========================================================
    OTHER SERVICES — अन्य सेवाएँ
@@ -1253,14 +1239,14 @@ const villageData = {
   name: "अन्य सेवाएँ",
   icon: "fa-layer-group",
   description: "रोजमर्रा की अन्य उपयोगी सेवाओं से जुड़ी जानकारी",
-  image: "imgs/10.jpeg",
+  image: "imgs/1.jpeg",
 
   subcategories: [
 
     {
       id: "photocopy",
       name: "फोटोस्टेट एवं प्रिंटिंग",
-      image: "imgs/1.jpeg",
+      image: "Other Services/1.jpeg",
       providers: [
         ["p1301", "डेमो फोटोस्टेट सेंटर 01", "फोटोस्टेट, प्रिंटिंग और स्कैनिंग।"],
         ["p1302", "डेमो फोटोस्टेट सेंटर 02", "दस्तावेजों की प्रिंटिंग और कॉपी।"]
@@ -1270,7 +1256,7 @@ const villageData = {
     {
       id: "cyber-cafe",
       name: "साइबर कैफे",
-      image: "imgs/2.jpeg",
+      image: "Other Services/2.jpeg",
       providers: [
         ["p1303", "डेमो साइबर कैफे 01", "ऑनलाइन फॉर्म और इंटरनेट सेवाएँ।"],
         ["p1304", "डेमो साइबर कैफे 02", "ऑनलाइन आवेदन और कंप्यूटर सेवाएँ।"]
@@ -1280,7 +1266,7 @@ const villageData = {
     {
       id: "mobile-recharge",
       name: "मोबाइल रिचार्ज",
-      image: "imgs/3.jpeg",
+      image: "Other Services/3.jpeg",
       providers: [
         ["p1305", "डेमो रिचार्ज सेंटर 01", "मोबाइल रिचार्ज और बिल भुगतान।"],
         ["p1306", "डेमो रिचार्ज सेंटर 02", "सभी नेटवर्क के रिचार्ज।"]
@@ -1290,7 +1276,7 @@ const villageData = {
     {
       id: "internet",
       name: "इंटरनेट एवं वाई-फाई",
-      image: "imgs/1.jpeg",
+      image: "Other Services/4.jpeg",
       providers: [
         ["p1307", "डेमो इंटरनेट सेवा 01", "वाई-फाई और इंटरनेट कनेक्शन।"],
         ["p1308", "डेमो इंटरनेट सेवा 02", "इंटरनेट इंस्टॉलेशन और सहायता।"]
@@ -1300,7 +1286,7 @@ const villageData = {
     {
       id: "cctv",
       name: "सीसीटीवी कैमरा",
-      image: "imgs/2.jpeg",
+      image: "Other Services/5.jpeg",
       providers: [
         ["p1309", "डेमो सीसीटीवी सेवा 01", "कैमरा इंस्टॉलेशन और मरम्मत।"],
         ["p1310", "डेमो सीसीटीवी सेवा 02", "सुरक्षा कैमरा और निगरानी सिस्टम।"]
@@ -1310,7 +1296,7 @@ const villageData = {
     {
       id: "photography",
       name: "फोटोग्राफी एवं वीडियोग्राफी",
-      image: "imgs/3.jpeg",
+      image: "Other Services/6.jpeg",
       providers: [
         ["p1311", "डेमो फोटोग्राफर 01", "फोटो और वीडियो शूटिंग।"],
         ["p1312", "डेमो फोटोग्राफर 02", "कार्यक्रमों की फोटोग्राफी।"]
@@ -1320,7 +1306,7 @@ const villageData = {
     {
       id: "cleaning",
       name: "सफाई सेवाएँ",
-      image: "imgs/1.jpeg",
+      image: "Other Services/7.jpeg",
       providers: [
         ["p1313", "डेमो सफाई सेवा 01", "घर और परिसर की सफाई।"],
         ["p1314", "डेमो सफाई सेवा 02", "घरेलू एवं व्यावसायिक सफाई।"]
@@ -1330,7 +1316,7 @@ const villageData = {
     {
       id: "laundry",
       name: "कपड़े धोना एवं प्रेस",
-      image: "imgs/2.jpeg",
+      image: "Other Services/8.jpeg",
       providers: [
         ["p1315", "डेमो लॉन्ड्री 01", "कपड़े धोने और प्रेस करने की सेवा।"],
         ["p1316", "डेमो लॉन्ड्री 02", "कपड़ों की धुलाई और इस्त्री।"]
@@ -1340,7 +1326,7 @@ const villageData = {
     {
       id: "pest-control",
       name: "कीट नियंत्रण सेवा",
-      image: "imgs/3.jpeg",
+      image: "Other Services/9.jpeg",
       providers: [
         ["p1317", "डेमो पेस्ट कंट्रोल 01", "दीमक और कीट नियंत्रण।"],
         ["p1318", "डेमो पेस्ट कंट्रोल 02", "घर और परिसर में कीट नियंत्रण।"]
@@ -1350,7 +1336,7 @@ const villageData = {
     {
       id: "event-services",
       name: "कार्यक्रम एवं आयोजन सेवा",
-      image: "imgs/1.jpeg",
+      image: "Other Services/10.jpeg",
       providers: [
         ["p1319", "डेमो इवेंट सेवा 01", "छोटे कार्यक्रमों की व्यवस्था।"],
         ["p1320", "डेमो इवेंट सेवा 02", "कार्यक्रम प्रबंधन और आयोजन।"]
@@ -1360,7 +1346,7 @@ const villageData = {
     {
       id: "water-supply",
       name: "पानी की सप्लाई",
-      image: "imgs/2.jpeg",
+      image: "Other Services/11.jpeg",
       providers: [
         ["p1321", "डेमो वाटर सप्लाई 01", "पीने के पानी की सप्लाई।"],
         ["p1322", "डेमो वाटर सप्लाई 02", "पानी के कैन और टैंकर सेवा।"]
@@ -1390,7 +1376,7 @@ const villageData = {
   name: "शादी एवं समारोह",
   icon: "fa-champagne-glasses",
   description: "शादी और समारोह से जुड़ी सेवाएँ",
-  image: "imgs/6.jpeg",
+  image: "imgs/1.jpeg",
 
   subcategories: [
 
@@ -1620,7 +1606,7 @@ const villageData = {
   name: "सार्वजनिक निर्देशिका",
   icon: "fa-address-book",
   description: "गाँव के महत्वपूर्ण संपर्क और सार्वजनिक जानकारी",
-  image: "imgs/2.jpeg",
+  image: "imgs/1.jpeg",
   subcategories: [
     {
       id: "important-contacts",
