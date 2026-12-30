@@ -1397,7 +1397,7 @@ const villageData = {
     {
       id: "Pandit",
       name: " पंडित जी Pandit",
-      image: "wedding/1.jpeg",
+      image: "Wedding/1.jpeg",
       providers: [
         ["p801", "डेमो डीजे सेवा 01", "डीजे और साउंड सिस्टम की सेवाएँ।"],
         ["p802", "डेमो डीजे सेवा 02", "शादी और समारोह के लिए साउंड।"]
@@ -1407,7 +1407,7 @@ const villageData = {
     {
       id: "Card",
       name: "शादी कार्ड Card",
-      image: "wedding/2.jpeg",
+      image: "Wedding/2.jpeg",
       providers: [
         ["p803", "डेमो टेंट हाउस 01", "टेंट, कुर्सी और मेज की व्यवस्था।"],
         ["p804", "डेमो टेंट हाउस 02", "शादी और समारोह की सजावट।"]
@@ -1417,7 +1417,7 @@ const villageData = {
     {
       id: "Pooja",
       name: "पूजा सामान Pooja",
-      image: "wedding/3.jpeg",
+      image: "Wedding/3.jpeg",
       providers: [
         ["p805", "डेमो फोटोग्राफर 01", "शादी और समारोह की फोटोग्राफी।"],
         ["p806", "डेमो फोटोग्राफर 02", "वीडियोग्राफी और फोटो शूट।"]
@@ -1427,7 +1427,7 @@ const villageData = {
     {
       id: "Hall",
       name: " बारात घर Hall",
-      image: "wedding/4.jpeg",
+      image: "Wedding/4.jpeg",
       providers: [
         ["p807", "डेमो कैटरिंग 01", "शादी और समारोह के लिए भोजन व्यवस्था।"],
         ["p808", "डेमो कैटरिंग 02", "खाने-पीने की व्यवस्था।"]
@@ -1437,7 +1437,7 @@ const villageData = {
     {
       id: "Tent",
       name: "टेंट हाउस Tent",
-      image: "wedding/5.jpeg",
+      image: "Wedding/5.jpeg",
       providers: [
         ["p809", "डेमो हलवाई 01", "मिठाई और पकवान बनाने की सेवा।"],
         ["p810", "डेमो हलवाई 02", "शादी के भोजन और मिठाई की व्यवस्था।"]
@@ -1447,7 +1447,7 @@ const villageData = {
     {
       id: "Halwai",
       name: "हलवाई  Cook",
-      image: "wedding/6.jpeg",
+      image: "Wedding/6.jpeg",
       providers: [
         ["p811", "डेमो सजावट सेवा 01", "फूलों से शादी स्थल की सजावट।"],
         ["p812", "डेमो सजावट सेवा 02", "मंच और प्रवेश द्वार की सजावट।"]
@@ -1457,7 +1457,7 @@ const villageData = {
     {
       id: "DJ",
       name: "DJ साउंड सिस्टम",
-      image: "wedding/7.jpeg",
+      image: "Wedding/7.jpeg",
       providers: [
         ["p813", "डेमो मेकअप आर्टिस्ट 01", "दुल्हन के लिए मेकअप सेवा।"],
         ["p814", "डेमो मेकअप आर्टिस्ट 02", "ब्राइडल मेकअप और तैयारियाँ।"]
@@ -1467,7 +1467,7 @@ const villageData = {
     {
       id: "Photo",
       name: "Photo वीडियो",
-      image: "wedding/8.jpeg",
+      image: "Wedding/8.jpeg",
       providers: [
         ["p815", "डेमो मेकअप सेवा 01", "दूल्हे की ग्रूमिंग और मेकअप।"],
         ["p816", "डेमो मेकअप सेवा 02", "शादी के लिए तैयार होने की सेवा।"]
@@ -1477,7 +1477,7 @@ const villageData = {
     {
       id: "Jewellery",
       name: "Jewellery सोना-चाँदी",
-      image: "wedding/9.jpeg",
+      image: "Wedding/9.jpeg",
       providers: [
         ["p817", "डेमो कपड़ा विक्रेता 01", "दुल्हन और दूल्हे के कपड़े।"],
         ["p818", "डेमो कपड़ा विक्रेता 02", "शादी के परिधान की जानकारी।"]
@@ -1487,7 +1487,7 @@ const villageData = {
     {
       id: "Salon",
       name: "Salon पार्लर (नाई)",
-      image: "wedding/10.jpeg",
+      image: "Wedding/10.jpeg",
       providers: [
         ["p819", "डेमो घोड़ी सेवा 01", "बारात के लिए घोड़ी की व्यवस्था।"],
         ["p820", "डेमो बग्गी सेवा 02", "शादी के लिए बग्गी सेवा।"]
@@ -1497,7 +1497,7 @@ const villageData = {
     {
       id: "Mehndi",
       name: "Mehndi मेहंदी",
-      image: "wedding/11.jpeg",
+      image: "Wedding/11.jpeg",
       providers: [
         ["p821", "डेमो कार सेवा 01", "दूल्हा-दुल्हन के लिए कार।"],
         ["p822", "डेमो कार सेवा 02", "शादी समारोह के लिए वाहन।"]
@@ -1507,7 +1507,7 @@ const villageData = {
     {
       id: "Rent",
       name: "शादी के कपड़े Rent",
-      image: "wedding/12.jpeg",
+      image: "Wedding/12.jpeg",
       providers: [
         ["p823", "डेमो बैंड पार्टी 01", "बारात के लिए बैंड बाजा।"],
         ["p824", "डेमो बैंड पार्टी 02", "शादी और समारोह में संगीत।"]
@@ -1517,7 +1517,7 @@ const villageData = {
     {
       id: "Pagdi",
       name: "पगड़ी-तलवार Pagdi",
-      image: "wedding/13.jpeg",
+      image: "Wedding/13.jpeg",
       providers: [
         ["p825", "डेमो आतिशबाजी सेवा 01", "समारोह के लिए सुरक्षित आतिशबाजी व्यवस्था।"],
         ["p826", "डेमो आतिशबाजी सेवा 02", "कार्यक्रम की आतिशबाजी व्यवस्था।"]
@@ -1527,7 +1527,7 @@ const villageData = {
     {
       id: "Baggi",
       name: "घोड़ा-बग्गी Baggi",
-      image: "wedding/14.jpeg",
+      image: "Wedding/14.jpeg",
       providers: [
         ["p827", "डेमो कार्ड विक्रेता 01", "शादी के निमंत्रण कार्ड।"],
         ["p828", "डेमो कार्ड विक्रेता 02", "कार्ड डिजाइन और प्रिंटिंग।"]
@@ -1537,7 +1537,7 @@ const villageData = {
     {
       id: "Decor",
       name: "फूल सजावट Decor",
-      image: "wedding/15.jpeg",
+      image: "Wedding/15.jpeg",
       providers: [
         ["p829", "डेमो मेहंदी कलाकार 01", "दुल्हन और महिलाओं के लिए मेहंदी।"],
         ["p830", "डेमो मेहंदी कलाकार 02", "शादी और समारोह की मेहंदी।"]
@@ -1547,7 +1547,7 @@ const villageData = {
     {
       id: "Pattal-Pani-Barf",
       name: "पत्तल-पानी-बर्फ",
-      image: "wedding/16.jpeg",
+      image: "Wedding/16.jpeg",
       providers: [
         ["p831", "डेमो लाइटिंग सेवा 01", "स्टेज और लाइट की व्यवस्था।"],
         ["p832", "डेमो लाइटिंग सेवा 02", "सजावटी रोशनी और मंच व्यवस्था।"]
@@ -1557,7 +1557,7 @@ const villageData = {
     {
       id: "Furniture",
       name: "फर्नीचर व कुर्सी Furniture",
-      image: "wedding/17.jpeg",
+      image: "Wedding/17.jpeg",
       providers: [
         ["p833", "डेमो जनरेटर सेवा 01", "समारोह के लिए बिजली की व्यवस्था।"],
         ["p834", "डेमो जनरेटर सेवा 02", "जनरेटर किराये पर उपलब्ध।"]
@@ -1567,7 +1567,7 @@ const villageData = {
      {
       id: "generator",
       name: "जनरेटर",
-      image: "wedding/18.jpeg",
+      image: "Wedding/18.jpeg",
       providers: [
         ["p833", "डेमो जनरेटर सेवा 01", "समारोह के लिए बिजली की व्यवस्था।"],
         ["p834", "डेमो जनरेटर सेवा 02", "जनरेटर किराये पर उपलब्ध।"]
@@ -1576,7 +1576,7 @@ const villageData = {
 {
       id: "fireworks",
       name: "आतिशबाजी",
-      image: "wedding/19.jpeg",
+      image: "Wedding/19.jpeg",
       providers: [
         ["p825", "डेमो आतिशबाजी सेवा 01", "समारोह के लिए सुरक्षित आतिशबाजी व्यवस्था।"],
         ["p826", "डेमो आतिशबाजी सेवा 02", "कार्यक्रम की आतिशबाजी व्यवस्था।"]
@@ -1586,14 +1586,14 @@ const villageData = {
     {
       id: "band-party",
       name: "Band बैंड-बाजा",
-      image: "wedding/20.jpeg",
+      image: "Wedding/20.jpeg",
       providers: [
         ["p825", "डेमो आतिशबाजी सेवा 01", "समारोह के लिए सुरक्षित आतिशबाजी व्यवस्था।"],
         ["p826", "डेमो आतिशबाजी सेवा 02", "कार्यक्रम की आतिशबाजी व्यवस्था।"]
       ]
     },
 
-    
+
     // add more here 
 
   ].map((sub, index) => ({
