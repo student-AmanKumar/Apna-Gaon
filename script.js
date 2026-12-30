@@ -1543,7 +1543,7 @@ function openCategory(categoryId) {
   const subcategoryCount = document.getElementById("subcategoryCount");
 
   if (subcategoryCount) {
-    subcategoryCount.textContent = `${totalSubcategories} Available / उपलब्ध `;
+    subcategoryCount.textContent = `${totalSubcategories} Available उपलब्ध `;
   }
 
   /* =========================================
