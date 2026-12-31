@@ -5640,3 +5640,37 @@ if (document.readyState === "loading") {
   addProfileCSS();
 
 })();
+
+// desktop me hide this project
+document.addEventListener("DOMContentLoaded", function () {
+
+  const shareBtn = document.getElementById("shareProjectBtn");
+
+  if (!shareBtn) return;
+
+  shareBtn.addEventListener("click", function () {
+
+    const projectLink = window.location.href;
+
+    const message = 
+`🌿 *APNA GAON*
+
+🏡 हमारे गाँव की अपनी डिजिटल दुनिया!
+
+गाँव की सेवाएँ, सुविधाएँ और जरूरी जानकारी अब एक ही जगह पर।
+
+✨ एक गाँव • एक पहचान • एक परिवार
+
+🔗 *Explore :*
+${projectLink}
+
+💚 अपने गाँव के लोगों के साथ जरूर शेयर करें।`;
+
+    const whatsappURL =
+      "https://wa.me/?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+  });
+
+});
