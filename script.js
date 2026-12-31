@@ -4181,7 +4181,7 @@ if (document.readyState === "loading") {
       icon: "fa-house-flag",
       title: "हमारा गाँव",
       subtitle: "भमौरी खुर्द — एक परिचय",
-      image: "imgs/1.jpeg",
+      image: "Apna Gaon/enter.png",
       description: "अपनी मिट्टी, अपना गाँव और अपनी पहचान। भमौरी खुर्द से जुड़ी महत्वपूर्ण जानकारी और गाँव का परिचय।",
       facts: [
         ["गाँव का नाम", "भमौरी खुर्द"],
@@ -4215,7 +4215,7 @@ if (document.readyState === "loading") {
       icon: "fa-landmark",
       title: "ग्राम पंचायत",
       subtitle: "स्थानीय प्रतिनिधि एवं व्यवस्था",
-      image: "imgs/1.jpeg",
+      image: "Apna Gaon/panchayat.jpeg",
       description: "ग्राम पंचायत, स्थानीय प्रतिनिधियों और गाँव के विकास कार्यों से जुड़ी जानकारी।",
       facts: [
         ["वर्तमान प्रधान", "पुष्पेंद्र कुमार"],
@@ -4285,9 +4285,37 @@ if (document.readyState === "loading") {
       image: "imgs/2.jpeg",
       description: "गाँव की पुरानी और नई तस्वीरें, त्योहार, कार्यक्रम और यादगार पल।",
       gallery: [
-        "imgs/1.jpeg",
-        "imgs/2.jpeg",
-        "imgs/3.jpeg"
+        "Apna Gaon/2.jpeg",
+        "Apna Gaon/3.jpeg",
+        "Apna Gaon/4.jpeg",
+        "Apna Gaon/5.jpeg",
+         "Apna Gaon/6.jpeg",
+        "Apna Gaon/puliya.jpeg",
+        "Apna Gaon/mode.jpeg",
+         "Apna Gaon/enter.png",
+          "Apna Gaon/road.png",
+          "Apna Gaon/morning.jpeg",
+           "Apna Gaon/view.png",
+          //  add more
+           "Apna Gaon/water tanki.jpeg",
+            "Apna Gaon/secondry.png",
+             "Apna Gaon/primary.jpeg",
+              "Apna Gaon/than.jpeg",
+               "Apna Gaon/newgali.jpeg",
+                "Apna Gaon/morning2.jpeg",
+                 "Apna Gaon/me.jpeg",
+                  "Apna Gaon/gali1.jpeg",
+                  "Apna Gaon/gali2.png",
+                  "Apna Gaon/gali3.jpeg",
+                    "Apna Gaon/gali4.jpeg",
+                      "Apna Gaon/children.png",
+
+
+
+
+
+
+
       ]
     }
   ];
