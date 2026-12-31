@@ -1668,7 +1668,15 @@ const villageData = {
   image: "imgs/about.png",
   subcategories: []
 },
-    
+    // Weather
+{
+  id: "weather",
+  name: "मौसम",
+  icon: "fa-cloud-sun",
+  description: "भमौरी खुर्द का लाइव मौसम और जानकारी",
+  image: "imgs/weather.png",
+  subcategories: []
+},
 
 {
   id: "village-info",
@@ -5702,3 +5710,988 @@ ${projectLink}
   });
 
 });
+
+// add new category weather
+
+/* =====================================================
+   APNA GAON — LIVE WEATHER
+   BHAMORI KHURD, ALIGARH
+===================================================== */
+
+(function () {
+  "use strict";
+
+  const weatherLocation = {
+    name: "भमौरी खुर्द",
+    district: "अलीगढ़, उत्तर प्रदेश",
+    latitude: 27.95,
+    longitude: 78.08
+  };
+
+  let weatherClockTimer = null;
+  let weatherRefreshTimer = null;
+
+  /* WEATHER CONDITION */
+
+  function getWeatherInfo(code) {
+
+    if (code === 0) return ["fa-sun", "साफ आसमान"];
+    if ([1, 2].includes(code)) return ["fa-cloud-sun", "हल्के बादल"];
+    if (code === 3) return ["fa-cloud", "बादल छाए हुए"];
+    if ([45, 48].includes(code)) return ["fa-smog", "कोहरा"];
+    if ([51, 53, 55, 56, 57].includes(code)) return ["fa-cloud-rain", "बूंदाबांदी"];
+    if ([61, 63, 65, 66, 67].includes(code)) return ["fa-cloud-showers-heavy", "बारिश"];
+    if ([71, 73, 75, 77].includes(code)) return ["fa-snowflake", "बर्फबारी"];
+    if ([80, 81, 82].includes(code)) return ["fa-cloud-showers-heavy", "तेज बारिश"];
+    if ([95, 96, 99].includes(code)) return ["fa-cloud-bolt", "आंधी-तूफान"];
+
+    return ["fa-cloud-sun", "मौसम की जानकारी"];
+  }
+
+  /* DATE AND TIME */
+
+  function updateWeatherTime() {
+
+    const now = new Date();
+
+    const date = document.getElementById("agWeatherDate");
+    const time = document.getElementById("agWeatherTime");
+
+    if (date) {
+      date.textContent = now.toLocaleDateString("hi-IN", {
+        timeZone: "Asia/Kolkata",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    if (time) {
+      time.textContent = now.toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+    }
+  }
+
+  /* CREATE WEATHER SCREEN */
+
+  function createWeatherScreen() {
+
+    let screen = document.getElementById("weatherScreen");
+
+    if (screen) {
+      showScreen("weatherScreen");
+      loadWeather();
+      startWeatherClock();
+      return;
+    }
+
+    screen = document.createElement("section");
+
+    screen.id = "weatherScreen";
+    screen.className = "app-screen";
+
+    screen.innerHTML = `
+
+      <div class="ag-weather">
+
+        <!-- HEADER -->
+
+        <header class="ag-weather-header">
+
+          <button type="button" id="agWeatherBack">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <div>
+            <h2>मौसम</h2>
+            <p>Live Weather Information</p>
+          </div>
+
+          <i class="fa-solid fa-cloud-sun header-weather-icon"></i>
+
+        </header>
+
+
+        <!-- LOCATION -->
+
+        <div class="ag-weather-location">
+
+          <div class="ag-location-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+
+          <div>
+            <strong>भमौरी खुर्द</strong>
+            <span>अलीगढ़, उत्तर प्रदेश</span>
+          </div>
+
+          <span class="ag-live-badge">
+            <span></span> LIVE
+          </span>
+
+        </div>
+
+
+        <!-- DATE TIME -->
+
+        <div class="ag-weather-datetime">
+
+          <div>
+            <i class="fa-regular fa-calendar"></i>
+            <span id="agWeatherDate">लोड हो रहा है...</span>
+          </div>
+
+          <strong id="agWeatherTime">--:--:--</strong>
+
+        </div>
+
+
+        <!-- MAIN WEATHER -->
+
+        <div class="ag-weather-hero">
+
+          <div class="ag-weather-hero-top">
+
+            <div>
+              <span>आज का मौसम</span>
+              <h3 id="agWeatherCondition">लोड हो रहा है...</h3>
+            </div>
+
+            <i id="agWeatherIcon" class="fa-solid fa-cloud-sun"></i>
+
+          </div>
+
+          <div class="ag-weather-temp">
+
+            <strong id="agWeatherTemp">--°</strong>
+
+            <div>
+              <span>वर्तमान तापमान</span>
+              <p>महसूस हो रहा है</p>
+              <b id="agWeatherFeels">--°C</b>
+            </div>
+
+          </div>
+
+          <div class="ag-weather-range">
+
+            <span>
+              <i class="fa-solid fa-arrow-up"></i>
+              अधिकतम <b id="agWeatherMax">--°</b>
+            </span>
+
+            <span>
+              <i class="fa-solid fa-arrow-down"></i>
+              न्यूनतम <b id="agWeatherMin">--°</b>
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- DETAILS -->
+
+        <div class="ag-weather-heading">
+          <div>
+            <h3>मौसम की जानकारी</h3>
+            <p>आज के मौसम का पूरा विवरण</p>
+          </div>
+          <i class="fa-solid fa-chart-simple"></i>
+        </div>
+
+
+        <div class="ag-weather-details">
+
+          <div class="ag-weather-detail">
+            <i class="fa-solid fa-droplet"></i>
+            <span>हवा में नमी</span>
+            <strong id="agWeatherHumidity">--%</strong>
+          </div>
+
+          <div class="ag-weather-detail">
+            <i class="fa-solid fa-wind"></i>
+            <span>हवा की गति</span>
+            <strong id="agWeatherWind">-- km/h</strong>
+          </div>
+
+          <div class="ag-weather-detail">
+            <i class="fa-solid fa-cloud-rain"></i>
+            <span>बारिश की संभावना</span>
+            <strong id="agWeatherRain">--%</strong>
+          </div>
+
+          <div class="ag-weather-detail">
+            <i class="fa-solid fa-compass"></i>
+            <span>हवा की दिशा</span>
+            <strong id="agWeatherDirection">--</strong>
+          </div>
+
+          <div class="ag-weather-detail">
+            <i class="fa-solid fa-sun"></i>
+            <span>सूर्योदय</span>
+            <strong id="agWeatherSunrise">--:--</strong>
+          </div>
+
+          <div class="ag-weather-detail">
+            <i class="fa-solid fa-moon"></i>
+            <span>सूर्यास्त</span>
+            <strong id="agWeatherSunset">--:--</strong>
+          </div>
+
+        </div>
+
+
+        <!-- HOURLY -->
+
+        <div class="ag-weather-heading">
+          <div>
+            <h3>घंटे के अनुसार मौसम</h3>
+            <p>अगले 12 घंटों का पूर्वानुमान</p>
+          </div>
+          <i class="fa-regular fa-clock"></i>
+        </div>
+
+        <div class="ag-weather-hourly" id="agWeatherHourly">
+          <p>मौसम लोड हो रहा है...</p>
+        </div>
+
+
+        <!-- WEEKLY -->
+
+        <div class="ag-weather-heading">
+          <div>
+            <h3>7 दिनों का मौसम</h3>
+            <p>आने वाले दिनों का पूर्वानुमान</p>
+          </div>
+          <i class="fa-solid fa-calendar-week"></i>
+        </div>
+
+        <div class="ag-weather-weekly" id="agWeatherWeekly">
+          <p>मौसम लोड हो रहा है...</p>
+        </div>
+
+
+        <!-- REFRESH -->
+
+        <button type="button" id="agWeatherRefresh">
+
+          <i class="fa-solid fa-rotate"></i>
+          मौसम अपडेट करें
+
+        </button>
+
+        <p class="ag-weather-updated" id="agWeatherUpdated">
+          मौसम डेटा का इंतजार...
+        </p>
+
+
+        <!-- FOOTER -->
+
+        <footer class="ag-weather-footer">
+
+          <i class="fa-solid fa-cloud-sun"></i>
+
+          <strong>APNA GAON</strong>
+
+          <span>एक गाँव • एक पहचान • एक परिवार</span>
+
+        </footer>
+
+      </div>
+    `;
+
+    document.body.appendChild(screen);
+
+    addWeatherCSS();
+
+    document.getElementById("agWeatherBack")
+      .addEventListener("click", function () {
+
+        clearInterval(weatherClockTimer);
+        weatherClockTimer = null;
+
+        showScreen("homeScreen");
+
+      });
+
+    document.getElementById("agWeatherRefresh")
+      .addEventListener("click", loadWeather);
+
+    showScreen("weatherScreen");
+
+    startWeatherClock();
+
+    loadWeather();
+  }
+
+
+  /* CLOCK */
+
+  function startWeatherClock() {
+
+    clearInterval(weatherClockTimer);
+
+    updateWeatherTime();
+
+    weatherClockTimer = setInterval(updateWeatherTime, 1000);
+  }
+
+
+  /* LOAD LIVE WEATHER */
+
+  async function loadWeather() {
+
+    const updated = document.getElementById("agWeatherUpdated");
+
+    if (updated) {
+      updated.textContent = "मौसम अपडेट हो रहा है...";
+    }
+
+    try {
+
+      const url =
+        "https://api.open-meteo.com/v1/forecast?" +
+        "latitude=" + weatherLocation.latitude +
+        "&longitude=" + weatherLocation.longitude +
+        "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m" +
+        "&hourly=temperature_2m,precipitation_probability,weather_code" +
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max" +
+        "&timezone=Asia%2FKolkata&forecast_days=7";
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error("Weather data unavailable");
+      }
+
+      const data = await response.json();
+
+      displayWeather(data);
+
+      if (updated) {
+        updated.textContent =
+          "आखिरी अपडेट: " +
+          new Date().toLocaleTimeString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+          });
+      }
+
+    } catch (error) {
+
+      console.error("Weather Error:", error);
+
+      if (updated) {
+        updated.textContent =
+          "मौसम डेटा उपलब्ध नहीं है। इंटरनेट जाँचें और दोबारा प्रयास करें।";
+      }
+
+      const condition = document.getElementById("agWeatherCondition");
+
+      if (condition) {
+        condition.textContent = "डेटा लोड नहीं हुआ";
+      }
+    }
+  }
+
+
+  /* DISPLAY DATA */
+
+  function displayWeather(data) {
+
+    const current = data.current;
+    const daily = data.daily;
+    const hourly = data.hourly;
+
+    const set = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+
+    const info = getWeatherInfo(current.weather_code);
+
+    set("agWeatherCondition", info[1]);
+    set("agWeatherTemp", Math.round(current.temperature_2m) + "°");
+    set("agWeatherFeels", Math.round(current.apparent_temperature) + "°C");
+
+    set("agWeatherHumidity", current.relative_humidity_2m + "%");
+    set("agWeatherWind", current.wind_speed_10m + " km/h");
+    set("agWeatherDirection", current.wind_direction_10m + "°");
+
+    set("agWeatherMax", Math.round(daily.temperature_2m_max[0]) + "°");
+    set("agWeatherMin", Math.round(daily.temperature_2m_min[0]) + "°");
+
+    set("agWeatherRain", (daily.precipitation_probability_max[0] ?? 0) + "%");
+
+    set("agWeatherSunrise", formatWeatherTime(daily.sunrise[0]));
+    set("agWeatherSunset", formatWeatherTime(daily.sunset[0]));
+
+    const icon = document.getElementById("agWeatherIcon");
+
+    if (icon) {
+      icon.className = "fa-solid " + info[0];
+    }
+
+    renderHourly(hourly, current.time);
+    renderWeekly(daily);
+  }
+
+
+  /* TIME FORMAT */
+
+  function formatWeatherTime(value) {
+
+    if (!value) return "--:--";
+
+    return new Date(value).toLocaleTimeString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+  }
+
+
+  /* HOURLY FORECAST */
+
+  function renderHourly(hourly, currentTime) {
+
+    const container = document.getElementById("agWeatherHourly");
+
+    if (!container) return;
+
+    let start = hourly.time.findIndex(t => t >= currentTime);
+
+    if (start < 0) start = 0;
+
+    container.innerHTML = hourly.time.slice(start, start + 12)
+      .map((time, index) => {
+
+        const i = start + index;
+        const info = getWeatherInfo(hourly.weather_code[i]);
+
+        return `
+
+          <div class="ag-hour-item">
+
+            <span>${index === 0 ? "अभी" : formatWeatherTime(time)}</span>
+
+            <i class="fa-solid ${info[0]}"></i>
+
+            <strong>${Math.round(hourly.temperature_2m[i])}°</strong>
+
+            <small>
+              <i class="fa-solid fa-droplet"></i>
+              ${hourly.precipitation_probability[i] ?? 0}%
+            </small>
+
+          </div>
+
+        `;
+
+      }).join("");
+  }
+
+
+  /* WEEKLY FORECAST */
+
+  function renderWeekly(daily) {
+
+    const container = document.getElementById("agWeatherWeekly");
+
+    if (!container) return;
+
+    container.innerHTML = daily.time.map((date, i) => {
+
+      const info = getWeatherInfo(daily.weather_code[i]);
+
+      const day = new Date(date + "T12:00:00")
+        .toLocaleDateString("hi-IN", {
+          weekday: "long",
+          timeZone: "Asia/Kolkata"
+        });
+
+      return `
+
+        <div class="ag-week-item">
+
+          <strong>${i === 0 ? "आज" : day}</strong>
+
+          <div class="ag-week-condition">
+
+            <i class="fa-solid ${info[0]}"></i>
+
+            <span>${info[1]}</span>
+
+          </div>
+
+          <div class="ag-week-temp">
+
+            <b>${Math.round(daily.temperature_2m_max[i])}°</b>
+
+            <span>${Math.round(daily.temperature_2m_min[i])}°</span>
+
+          </div>
+
+        </div>
+
+      `;
+
+    }).join("");
+  }
+
+
+  /* =====================================================
+     WEATHER CSS
+  ===================================================== */
+
+  function addWeatherCSS() {
+
+    if (document.getElementById("agWeatherCSS")) return;
+
+    const style = document.createElement("style");
+
+    style.id = "agWeatherCSS";
+
+    style.textContent = `
+
+      #weatherScreen {
+        display: none;
+        width: 100%;
+        min-height: 100vh;
+        background: #f8f1e7;
+        color: #244d3a;
+        overflow-x: hidden;
+      }
+
+      #weatherScreen.active {
+        display: block !important;
+      }
+
+      .ag-weather {
+        width: 100%;
+        max-width: 650px;
+        margin: auto;
+        padding: 18px 16px 35px;
+      }
+
+      .ag-weather-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 23px;
+      }
+
+      .ag-weather-header button {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(36,77,58,.2);
+        border-radius: 50%;
+        background: transparent;
+        color: #244d3a;
+        font-size: 15px;
+      }
+
+      .ag-weather-header h2 {
+        font-size: 20px;
+        margin: 0;
+        font-weight: 800;
+      }
+
+      .ag-weather-header p {
+        margin: 3px 0 0;
+        color: #97856d;
+        font-size: 11px;
+      }
+
+      .header-weather-icon {
+        margin-left: auto;
+        color: #b89456;
+        font-size: 29px;
+      }
+
+      .ag-weather-location {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 15px;
+        background: #244d3a;
+        color: white;
+        border-radius: 14px;
+      }
+
+      .ag-location-icon {
+        font-size: 21px;
+        color: #e2c17b;
+      }
+
+      .ag-weather-location > div:nth-child(2) {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .ag-weather-location strong {
+        font-size: 14px;
+      }
+
+      .ag-weather-location span {
+        font-size: 10px;
+        color: #d6e2d5;
+      }
+
+      .ag-live-badge {
+        margin-left: auto;
+        font-size: 10px !important;
+        color: #a8efbd !important;
+        font-weight: 800;
+      }
+
+      .ag-live-badge span {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: #72e69a;
+        border-radius: 50%;
+        margin-right: 4px;
+      }
+
+      .ag-weather-datetime {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 18px 2px;
+      }
+
+      .ag-weather-datetime div {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        font-size: 11px;
+        color: #897a63;
+      }
+
+      .ag-weather-datetime strong {
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ag-weather-hero {
+        padding: 22px;
+        background: linear-gradient(135deg,#244d3a,#3c7050);
+        color: white;
+        border-radius: 19px;
+        box-shadow: 0 10px 25px rgba(36,77,58,.15);
+      }
+
+      .ag-weather-hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .ag-weather-hero-top span {
+        font-size: 11px;
+        color: #d7e5d8;
+      }
+
+      .ag-weather-hero-top h3 {
+        font-size: 17px;
+        margin: 7px 0 0;
+      }
+
+      .ag-weather-hero-top > i {
+        font-size: 43px;
+        color: #f1d18b;
+      }
+
+      .ag-weather-temp {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        margin: 20px 0;
+      }
+
+      .ag-weather-temp > strong {
+        font-size: 65px;
+        font-weight: 500;
+        line-height: 1;
+      }
+
+      .ag-weather-temp div span,
+      .ag-weather-temp div p {
+        font-size: 10px;
+        color: #dce8dc;
+      }
+
+      .ag-weather-temp div p {
+        margin: 6px 0;
+      }
+
+      .ag-weather-temp div b {
+        font-size: 13px;
+      }
+
+      .ag-weather-range {
+        display: flex;
+        gap: 22px;
+        border-top: 1px solid rgba(255,255,255,.2);
+        padding-top: 14px;
+        font-size: 11px;
+        color: #e1e9df;
+      }
+
+      .ag-weather-range i {
+        color: #e9ca83;
+        margin-right: 4px;
+      }
+
+      .ag-weather-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 27px 2px 14px;
+      }
+
+      .ag-weather-heading h3 {
+        font-size: 15px;
+        margin: 0;
+      }
+
+      .ag-weather-heading p {
+        font-size: 10px;
+        color: #97856d;
+        margin: 5px 0 0;
+      }
+
+      .ag-weather-heading > i {
+        color: #b89456;
+        font-size: 20px;
+      }
+
+      .ag-weather-details {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 11px;
+      }
+
+      .ag-weather-detail {
+        padding: 15px;
+        min-height: 95px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        background: #fffdf8;
+        border: 1px solid rgba(184,148,86,.17);
+        border-radius: 13px;
+      }
+
+      .ag-weather-detail i {
+        color: #b89456;
+        font-size: 18px;
+      }
+
+      .ag-weather-detail span {
+        color: #97856d;
+        font-size: 10px;
+      }
+
+      .ag-weather-detail strong {
+        font-size: 15px;
+      }
+
+      .ag-weather-hourly {
+        display: flex;
+        gap: 9px;
+        overflow-x: auto;
+        padding-bottom: 9px;
+        scrollbar-width: thin;
+      }
+
+      .ag-hour-item {
+        min-width: 76px;
+        padding: 13px 7px;
+        border-radius: 12px;
+        background: #fffdf8;
+        border: 1px solid rgba(184,148,86,.15);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ag-hour-item span {
+        font-size: 10px;
+        color: #97856d;
+      }
+
+      .ag-hour-item > i {
+        font-size: 21px;
+        color: #b89456;
+      }
+
+      .ag-hour-item strong {
+        font-size: 16px;
+      }
+
+      .ag-hour-item small {
+        font-size: 10px;
+        color: #62889b;
+      }
+
+      .ag-weather-weekly {
+        background: #fffdf8;
+        border-radius: 14px;
+        padding: 3px 14px;
+        border: 1px solid rgba(184,148,86,.15);
+      }
+
+      .ag-week-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 7px;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee8dc;
+      }
+
+      .ag-week-item:last-child {
+        border-bottom: 0;
+      }
+
+      .ag-week-item > strong {
+        min-width: 55px;
+        font-size: 11px;
+      }
+
+      .ag-week-condition {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex: 1;
+        color: #897a63;
+        font-size: 10px;
+      }
+
+      .ag-week-condition i {
+        color: #b89456;
+        font-size: 17px;
+      }
+
+      .ag-week-temp {
+        display: flex;
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .ag-week-temp span {
+        color: #a3917c;
+      }
+
+      #agWeatherRefresh {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        padding: 13px;
+        margin-top: 24px;
+        border: 1px solid #244d3a;
+        border-radius: 30px;
+        background: transparent;
+        color: #244d3a;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .ag-weather-updated {
+        text-align: center;
+        font-size: 10px;
+        color: #97856d;
+        margin-top: 12px;
+      }
+
+      .ag-weather-footer {
+        text-align: center;
+        border-top: 1px solid rgba(184,148,86,.2);
+        margin-top: 30px;
+        padding-top: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .ag-weather-footer i {
+        color: #b89456;
+        font-size: 25px;
+      }
+
+      .ag-weather-footer strong {
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+
+      .ag-weather-footer span {
+        font-size: 10px;
+        color: #97856d;
+      }
+
+      @media(max-width:380px) {
+
+        .ag-weather {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+
+        .ag-weather-temp > strong {
+          font-size: 55px;
+        }
+
+        .ag-week-condition span {
+          max-width: 65px;
+        }
+
+      }
+
+    `;
+
+    document.head.appendChild(style);
+  }
+
+
+  /* =====================================================
+     CATEGORY CONNECTION — SAME AS MY PROFILE
+  ===================================================== */
+
+  const previousOpenCategory = window.openCategory;
+
+  window.openCategory = function (categoryId) {
+
+    if (categoryId === "weather") {
+
+      createWeatherScreen();
+
+      return;
+    }
+
+    if (typeof previousOpenCategory === "function") {
+
+      return previousOpenCategory.apply(this, arguments);
+
+    }
+  };
+
+  addWeatherCSS();
+
+})();
