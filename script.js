@@ -1614,7 +1614,7 @@ const villageData = {
   name: "मौसम",
   icon: "fa-cloud-sun",
   description: "भमौरी खुर्द का लाइव मौसम और जानकारी",
-  image: "CAtegories/Construction.jpeg",
+  image: "Categories/Construction.jpeg",
   subcategories: []
 },
 
