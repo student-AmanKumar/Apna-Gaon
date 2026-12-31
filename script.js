@@ -36,7 +36,7 @@ const villageData = {
       // name: "खेती-बाड़ी",
       icon: "fa-seedling",
       description: "खेती और कृषि से जुड़ी सेवाएँ",
-      image:"imgs/1.jpeg",
+      image:"Categories/Construction.jpeg",
       subcategories: [
         {
           id: "seeds",
@@ -297,7 +297,7 @@ const villageData = {
   name: "",
   icon: "fa-graduation-cap",
   description: "शिक्षा और पढ़ाई से जुड़ी जानकारी",
-  image: "imgs/1.jpeg",
+  image: "Categories/education.png",
 
   subcategories: [
 
@@ -439,7 +439,7 @@ const villageData = {
   name: "स्वास्थ्य",
   icon: "fa-heart-pulse",
   description: "स्वास्थ्य और देखभाल से जुड़ी सेवाएँ",
-  image: "imgs/1.jpeg",
+  image: "imgs/5.jpeg",
 
   subcategories: [
 
@@ -574,7 +574,7 @@ const villageData = {
   name: "वाहन एवं परिवहन",
   icon: "fa-car",
   description: "आवागमन और वाहन सेवाएँ",
-  image: "imgs/1.jpeg",
+  image: "Categories/Transport.png",
 
   subcategories: [
 
@@ -715,7 +715,7 @@ const villageData = {
   name: "KIsan मंडी",
   icon: "fa-tractor",
   description: "किसानों और कृषि सेवाओं से जुड़ी जानकारी",
-  image: "imgs/1.jpeg",
+  image: "Categories/Kisan Mandi.png",
 
   subcategories: [
 
@@ -844,7 +844,7 @@ const villageData = {
   name: "कानूनी सेवाएँ एवं वकील",
   icon: "fa-scale-balanced",
   description: "कानूनी सलाह और वकालत से जुड़ी सेवाएँ",
-  image: "imgs/1.jpeg",
+  image: "Categories/Property.png",
 
   subcategories: [
 
@@ -944,7 +944,7 @@ const villageData = {
   name: "राशन एवं खाद्य सामग्री",
   icon: "fa-basket-shopping",
   description: "राशन, किराना और खाद्य सामग्री से जुड़ी दुकानें",
-  image: "imgs/1.jpeg",
+  image: "Categories/Food.png",
 
   subcategories: [
 
@@ -1053,7 +1053,7 @@ const villageData = {
   name: "Electronics",
   icon: "fa-plug",
   description: "इलेक्ट्रॉनिक सामान और मरम्मत से जुड़ी सेवाएँ",
-  image: "imgs/1.jpeg",
+  image: "Categories/Electronics.png",
 
   subcategories: [
 
@@ -1131,7 +1131,7 @@ const villageData = {
   name: "कपड़े, जूते एवं फैशन",
   icon: "fa-shirt",
   description: "कपड़े, जूते और फैशन से जुड़ी दुकानें",
-  image: "imgs/1.jpeg",
+  image: "Categories/Fashion.png",
 
   subcategories: [
 
@@ -1376,7 +1376,7 @@ const villageData = {
   name: "शादी एवं समारोह",
   icon: "fa-champagne-glasses",
   description: "शादी और समारोह से जुड़ी सेवाएँ",
-  image: "imgs/1.jpeg",
+  image: "imgs/6.jpeg",
 
   subcategories: [
 
