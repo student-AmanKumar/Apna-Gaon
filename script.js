@@ -16,7 +16,7 @@ const villageData = {
     {
       // title: "अपना गाँव",
       // subtitle: "एक गाँव, एक पहचान, अनेक कहानियाँ।",
-      image: "imgs/1.jpeg"
+      image: "Categories/Apna Gaon.jpeg"
     },
     {
       // title: "गाँव की सेवाएँ",
@@ -26,7 +26,7 @@ const villageData = {
     {
       // title: "हमारा गाँव",
       // subtitle: "जुड़ें, जानें और आगे बढ़ें।",
-      image: "imgs/3.jpeg"
+      image: "imgs/about.png"
     }
   ],
 
@@ -439,7 +439,7 @@ const villageData = {
   name: "स्वास्थ्य",
   icon: "fa-heart-pulse",
   description: "स्वास्थ्य और देखभाल से जुड़ी सेवाएँ",
-  image: "imgs/5.jpeg",
+  image: "Categories/Hospital.jpeg",
 
   subcategories: [
 
@@ -1239,7 +1239,7 @@ const villageData = {
   name: "अन्य सेवाएँ Daily",
   icon: "fa-layer-group",
   description: "रोजमर्रा की अन्य उपयोगी सेवाओं से जुड़ी जानकारी",
-  image: "imgs/1.jpeg",
+  image: "Categories/Other Services.jpeg",
 
   subcategories: [
 
@@ -1376,7 +1376,7 @@ const villageData = {
   name: "शादी एवं समारोह",
   icon: "fa-champagne-glasses",
   description: "शादी और समारोह से जुड़ी सेवाएँ",
-  image: "imgs/6.jpeg",
+  image: "Categories/Wedding.jpeg",
 
   subcategories: [
 
@@ -1675,7 +1675,7 @@ const villageData = {
   name: "गाँव की जानकारी",
   icon: "fa-house",
   description: "गाँव और स्थानीय जानकारी",
-  image: "imgs/4.jpeg",
+  image: "Categories/Apna Gaon.jpeg",
   subcategories: []
 }
   ],
