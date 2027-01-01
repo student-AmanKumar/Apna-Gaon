@@ -6650,7 +6650,7 @@ const message = [
 
   "📍 स्थान: " + provider.address,
   "📞 संपर्क: " + provider.phone,
-  "🌸 नमस्कार 🙏, " + provider.description,
+  "🌸 " + provider.description,
 
   "",
   "🏡 अपने गाँव की ऐसी ही सभी स्थानीय सेवाएँ देखने के लिए Apna Gaon App डाउनलोड करें।",
