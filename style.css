@@ -3407,3 +3407,36 @@ color:wheat;
     top: 0;
   }
 }
+/* hide subcategory provider ke andar provider category  */
+.provider-category {
+  display: none !important;
+}
+
+/* add sher btn in providers */
+.provider-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.provider-share-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #e8f5ec;
+  color: #25a55a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* hide demo label in providers */
+.demo-label {
+  display: none !important;
+}

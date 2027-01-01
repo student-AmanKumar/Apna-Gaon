@@ -1237,7 +1237,7 @@ const villageData = {
 {
   id: "other-services",
   name: "अन्य सेवाएँ Daily",
-  icon: "fa-layer-group",
+  icon: "fa-solid fa-layer-group",
   description: "रोजमर्रा की अन्य उपयोगी सेवाओं से जुड़ी जानकारी",
   image: "Categories/Other Services.jpeg",
 
@@ -1248,8 +1248,23 @@ const villageData = {
       name: "CSC फोटोकॉपी",
       image: "Other Services/1.jpeg",
       providers: [
-        ["p1301", "डेमो फोटोस्टेट सेंटर 01", "फोटोस्टेट, प्रिंटिंग और स्कैनिंग।"],
-        ["p1302", "डेमो फोटोस्टेट सेंटर 02", "दस्तावेजों की प्रिंटिंग और कॉपी।"]
+              [
+  "p1301",
+  "अमन कुमार – सॉफ्टवेयर इंजीनियर",
+  "वेबसाइट डिजाइन एवं डेवलपमेंट, डिजिटल सेवाएँ और ऑनलाइन प्रोजेक्ट्स से जुड़ी सुविधाओं के लिए संपर्क करें।",
+  "7247635971",
+  "5-removebg-preview.png",
+  "भमौरी खुर्द, अलीगढ़"
+],
+        ["p1302", "अतुल जनसेवा केंद्र", "हमारे यहाँ आधार कार्ड, पैन कार्ड, आयुष्मान कार्ड एवं ऑनलाइन आवेदन की सुविधा उपलब्ध है।\
+सभी प्रकार के सरकारी एवं डिजिटल कार्यों के लिए संपर्क करें।" ,"1234567890","Other Services/1.jpeg","आलमपुर चौराहा"],
+        ["p1303", "साँवरिया जन सेवा केंद्र", "यहाँ आधार कार्ड अपडेट, पैन कार्ड, ऑनलाइन आवेदन एवं अन्य डिजिटल सेवाओं की सुविधा उपलब्ध है। सभी प्रकार के जनसेवा एवं ऑनलाइन कार्यों के लिए संपर्क करें।","7247835971","Other Services/1.jpeg","आलमपुर चौराहा"],
+                ["p1304", "Dp Singh CSC", "यहाँ आधार कार्ड अपडेट, पैन कार्ड, ऑनलाइन आवेदन एवं अन्य डिजिटल सेवाओं की सुविधा उपलब्ध है। सभी प्रकार के जनसेवा एवं ऑनलाइन कार्यों के लिए संपर्क करें।","7247835971","Other Services/1.jpeg","दादों"],
+                ["p1305", "Sagar CSC", "यहाँ आधार कार्ड अपडेट, पैन कार्ड, ऑनलाइन आवेदन एवं अन्य डिजिटल सेवाओं की सुविधा उपलब्ध है। सभी प्रकार के जनसेवा एवं ऑनलाइन कार्यों के लिए संपर्क करें।","7247835971","Other Services/1.jpeg","दादों"],
+                ["p1306", "Ram G CyberCaffe", "यहाँ आधार कार्ड अपडेट, पैन कार्ड, ऑनलाइन आवेदन एवं अन्य डिजिटल सेवाओं की सुविधा उपलब्ध है। सभी प्रकार के जनसेवा एवं ऑनलाइन कार्यों के लिए संपर्क करें।","7247835971","Other Services/1.jpeg","दादों"],
+
+        
+  
       ]
     },
 
@@ -1257,40 +1272,28 @@ const villageData = {
       id: "Gift",
       name: "Gift गिफ्ट शॉप",
       image: "Other Services/2.jpeg",
-      providers: [
-        ["p1303", "डेमो साइबर कैफे 01", "ऑनलाइन फॉर्म और इंटरनेट सेवाएँ।"],
-        ["p1304", "डेमो साइबर कैफे 02", "ऑनलाइन आवेदन और कंप्यूटर सेवाएँ।"]
-      ]
+      providers: []
     },
 
     {
       id: "Artists कलाकार",
       name: "Artists कलाकार",
       image: "Other Services/3.jpeg",
-      providers: [
-        ["p1305", "डेमो रिचार्ज सेंटर 01", "मोबाइल रिचार्ज और बिल भुगतान।"],
-        ["p1306", "डेमो रिचार्ज सेंटर 02", "सभी नेटवर्क के रिचार्ज।"]
-      ]
+      providers: []
     },
 
     {
       id: "Sports",
       name: "Sports खेल सामान",
       image: "Other Services/4.jpeg",
-      providers: [
-        ["p1307", "डेमो इंटरनेट सेवा 01", "वाई-फाई और इंटरनेट कनेक्शन।"],
-        ["p1308", "डेमो इंटरनेट सेवा 02", "इंटरनेट इंस्टॉलेशन और सहायता।"]
-      ]
+      providers: []
     },
 
     {
       id: "Kabadi",
       name: "Kabadi कबाड़ी",
       image: "Other Services/5.jpeg",
-      providers: [
-        ["p1309", "डेमो सीसीटीवी सेवा 01", "कैमरा इंस्टॉलेशन और मरम्मत।"],
-        ["p1310", "डेमो सीसीटीवी सेवा 02", "सुरक्षा कैमरा और निगरानी सिस्टम।"]
-      ]
+      providers: []
     },
 
     {
@@ -1298,73 +1301,60 @@ const villageData = {
       name: "Atta Chakki चक्की",
       image: "Other Services/6.jpeg",
       providers: [
-        ["p1311", "डेमो फोटोग्राफर 01", "फोटो और वीडियो शूटिंग।"],
-        ["p1312", "डेमो फोटोग्राफर 02", "कार्यक्रमों की फोटोग्राफी।"]
-      ]
+        ["p1311", "रौदाश / Raudash", " नमस्कार 🙏, हमारे यहाँ गेहूँ, बाजरा एवं अन्य अनाज की साफ-सुथरी पिसाई की सुविधा उपलब्ध है। शादी-ब्याह एवं अन्य शुभ अवसरों के लिए बढ़िया आटा तैयार किया जाता है। एक बार सेवा का अवसर अवश्य दें।", "7247835971", "Other Services/6.jpeg", "भमौरी खुर्द"]  , 
+        ["p1312", "राजवीर सिंह / Rajveer Singh", "नमस्कार 🙏,  हमारे यहाँ गेहूँ, बाजरा और अन्य अनाज की पिसाई की सुविधा उपलब्ध है। शादी-ब्याह के लिए बढ़िया आटा तैयार किया जाता है,एक बार सेवा का अवसर अवश्य दें।","7247835971","Other Services/6.jpeg","भमौरी खुर्द"],
+         ]
     },
 
     {
       id: "Guest House",
       name: "Guest House",
       image: "Other Services/7.jpeg",
-      providers: [
-        ["p1313", "डेमो सफाई सेवा 01", "घर और परिसर की सफाई।"],
-        ["p1314", "डेमो सफाई सेवा 02", "घरेलू एवं व्यावसायिक सफाई।"]
-      ]
+      providers: []
     },
 
     {
       id: "Banner",
       name: "Banner पोस्टर",
       image: "Other Services/8.jpeg",
-      providers: [
-        ["p1315", "डेमो लॉन्ड्री 01", "कपड़े धोने और प्रेस करने की सेवा।"],
-        ["p1316", "डेमो लॉन्ड्री 02", "कपड़ों की धुलाई और इस्त्री।"]
-      ]
+      providers: []
     },
 
     {
       id: "News",
       name: "News अखबार",
       image: "Other Services/9.jpeg",
-      providers: [
-        ["p1317", "डेमो पेस्ट कंट्रोल 01", "दीमक और कीट नियंत्रण।"],
-        ["p1318", "डेमो पेस्ट कंट्रोल 02", "घर और परिसर में कीट नियंत्रण।"]
-      ]
+      providers: []
     },
 
     {
       id: "Rajai",
       name: "गद्दा-रजाई Rajai",
       image: "Other Services/10.jpeg",
-      providers: [
-        ["p1319", "डेमो इवेंट सेवा 01", "छोटे कार्यक्रमों की व्यवस्था।"],
-        ["p1320", "डेमो इवेंट सेवा 02", "कार्यक्रम प्रबंधन और आयोजन।"]
-      ]
+      providers: []
     },
 
+  
     {
-      id: "water-supply",
-      name: "पानी की सप्लाई",
-      image: "Other Services/11.jpeg",
-      providers: [
-        ["p1321", "डेमो वाटर सप्लाई 01", "पीने के पानी की सप्लाई।"],
-        ["p1322", "डेमो वाटर सप्लाई 02", "पानी के कैन और टैंकर सेवा।"]
-      ]
-    }
+  id: "water-supply",
+  name: "पानी की सप्लाई",
+  image: "Other Services/11.jpeg",
+  providers: []
+}
 
   ].map(sub => ({
-    ...sub,
-    providers: sub.providers.map((p, i) => ({
-      id: p[0],
-      name: p[1],
-      image: `imgs/${i % 3 + 1}.jpeg`,
-      address: "भमौरी खुर्द",
-      phone: "",
-      description: p[2],
-      availability: "डेमो जानकारी — पुष्टि आवश्यक।"
-    }))
+  ...sub,
+  providers: sub.providers.map((p, i) => ({
+    id: p[0],
+    name: p[1], 
+    image: p[4] || `imgs/${i % 3 + 1}.jpeg`,
+    address: p[5] || "भमौरी खुर्द",
+   
+    phone: p[3],
+    description: p[2],
+    availability: "डेमो जानकारी — पुष्टि आवश्यक।"
   }))
+}))
 },
 
 /* =========================================================
@@ -2580,6 +2570,14 @@ function renderProviders(providers = []) {
                     <i class="fa-solid fa-phone"></i>
                     CALL ME
                   </a>
+                   <button
+          class="provider-share-btn"
+          onclick="shareProvider('${escapeHTML(provider.id)}')"
+          aria-label="Share provider on WhatsApp"
+          title="WhatsApp पर शेयर करें"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+        </button>
                 `
                 : `
                   <span class="call-provider unavailable">
@@ -6635,3 +6633,35 @@ ${projectLink}
   addWeatherCSS();
 
 })();
+
+// share btn in provider
+window.shareProvider = function (providerId) {
+
+  const provider = villageData.categories
+    .flatMap(category => category.subcategories || [])
+    .flatMap(sub => sub.providers || [])
+    .find(p => p.id === providerId);
+
+  if (!provider || !isValidPhone(provider.phone)) return;
+
+const message = [
+  "*" + provider.name + "*",
+"─".repeat(provider.name.length),
+
+  "📍 स्थान: " + provider.address,
+  "📞 संपर्क: " + provider.phone,
+  "🌸 नमस्कार 🙏, " + provider.description,
+
+  "",
+  "🏡 अपने गाँव की ऐसी ही सभी स्थानीय सेवाएँ देखने के लिए Apna Gaon App डाउनलोड करें।",
+  "",
+
+  "📲 https://bhola-creator-portfolio.netlify.app/",
+
+].join("\n");
+
+window.open(
+  "https://api.whatsapp.com/send?text=" + encodeURIComponent(message),
+  "_blank"
+);
+};
