@@ -141,12 +141,22 @@
       placeholder="Search खोजें या बोलें..."
       autocomplete="off"
     >
+<button
+  type="button"
+  id="searchLanguageToggle"
+  class="search-language-btn"
+  aria-label="Change search language"
+>
+  EN
+</button>
+
 
     <button class="voice-search" aria-label="Voice Search">
       <i class="fa-solid fa-microphone"></i>
     </button>
 
   </div>
+    <div class="global-search-results" id="globalSearchResults"></div>
 
 
   <!-- HOME BANNER -->
@@ -371,7 +381,7 @@
 
     <div>
       <span>PERSON DETAILS</span>
-      <h2>पूरी जानकारी</h2>
+      <!-- <h2>पूरी जानकारी</h2> -->
     </div>
 
   </header>
