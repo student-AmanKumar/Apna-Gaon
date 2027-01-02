@@ -302,7 +302,7 @@ const villageData = {
   
 {
   id: "Education शिक्षा",
-  name: "",
+  // name: "Education",
   icon: "fa-graduation-cap",
   description: "शिक्षा और पढ़ाई से जुड़ी जानकारी",
   image: "Categories/education.png",
@@ -444,7 +444,7 @@ const villageData = {
 
     {
   id: "health",
-  name: "स्वास्थ्य",
+  // name: "स्वास्थ्य",
   icon: "fa-heart-pulse",
   description: "स्वास्थ्य और देखभाल से जुड़ी सेवाएँ",
   image: "Categories/Hospital.jpeg",
@@ -579,7 +579,7 @@ const villageData = {
     // 6 Transport
     {
   id: "transport",
-  name: "वाहन एवं परिवहन",
+  // name: "वाहन एवं परिवहन",
   icon: "fa-car",
   description: "आवागमन और वाहन सेवाएँ",
   image: "Categories/Transport.png",
@@ -720,7 +720,7 @@ const villageData = {
 
 {
   id: "Kisan-mandi",
-  name: "KIsan मंडी",
+  // name: "KIsan मंडी",
   icon: "fa-tractor",
   description: "किसानों और कृषि सेवाओं से जुड़ी जानकारी",
   image: "Categories/Kisan Mandi.png",
@@ -849,7 +849,7 @@ const villageData = {
 
 {
   id: "legal",
-  name: "कानूनी सेवाएँ एवं वकील",
+  // name: "कानूनी सेवाएँ एवं वकील",
   icon: "fa-scale-balanced",
   description: "कानूनी सलाह और वकालत से जुड़ी सेवाएँ",
   image: "Categories/Property.png",
@@ -949,7 +949,7 @@ const villageData = {
 
 {
   id: "food",
-  name: "राशन एवं खाद्य सामग्री",
+  // name: "राशन एवं खाद्य सामग्री",
   icon: "fa-basket-shopping",
   description: "राशन, किराना और खाद्य सामग्री से जुड़ी दुकानें",
   image: "Categories/Food.png",
@@ -1058,7 +1058,7 @@ const villageData = {
 
 {
   id: "electronics",
-  name: "Electronics",
+  // name: "Electronics",
   icon: "fa-plug",
   description: "इलेक्ट्रॉनिक सामान और मरम्मत से जुड़ी सेवाएँ",
   image: "Categories/Electronics.png",
@@ -1136,7 +1136,7 @@ const villageData = {
 
 {
   id: "fashion",
-  name: "कपड़े, जूते एवं फैशन",
+  // name: "कपड़े, जूते एवं फैशन",
   icon: "fa-shirt",
   description: "कपड़े, जूते और फैशन से जुड़ी दुकानें",
   image: "Categories/Fashion.png",
@@ -1244,7 +1244,7 @@ const villageData = {
 
 {
   id: "other-services",
-  name: "अन्य सेवाएँ Daily",
+  // name: "अन्य सेवाएँ Daily",
   icon: "fa-solid fa-layer-group",
   description: "रोजमर्रा की अन्य उपयोगी सेवाओं से जुड़ी जानकारी",
   image: "Categories/Other Services.jpeg",
@@ -1371,7 +1371,7 @@ const villageData = {
 
 {
   id: "wedding",
-  name: "शादी एवं समारोह",
+  // name: "शादी एवं समारोह",
   icon: "fa-champagne-glasses",
   description: "शादी और समारोह से जुड़ी सेवाएँ",
   image: "Categories/Wedding.jpeg",
@@ -1600,28 +1600,28 @@ const villageData = {
 // add profile
 {
   id: "my-profile",
-  name: "मेरी प्रोफाइल",
+  // name: "मेरी प्रोफाइल",
   icon: "fa-user",
   description: "अपनी प्रोफाइल और जानकारी",
-  image: "imgs/about.png",
+  image: "Colorful About Us Village Services Poster (1).png",
   subcategories: []
 },
     // Weather
 {
   id: "weather",
-  name: "मौसम",
+  // name: "मौसम",
   icon: "fa-cloud-sun",
   description: "भमौरी खुर्द का लाइव मौसम और जानकारी",
-  image: "Categories/Construction.jpeg",
+  image: "Bright Weather Forecast Banner.png",
   subcategories: []
 },
 
 {
   id: "village-info",
-  name: "गाँव की जानकारी",
+  // name: "गाँव की जानकारी",
   icon: "fa-house",
   description: "गाँव और स्थानीय जानकारी",
-  image: "Categories/Apna Gaon.jpeg",
+  image: "Apna Gaon Village Community Poster.png",
   subcategories: []
 }
   ],
