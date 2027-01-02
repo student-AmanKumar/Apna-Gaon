@@ -1621,7 +1621,7 @@ const villageData = {
   // name: "गाँव की जानकारी",
   icon: "fa-house",
   description: "गाँव और स्थानीय जानकारी",
-  image: "Apna Gaon Village Community Poster.png",
+  image: "Apna Gaon category img.jpeg",
   subcategories: []
 }
   ],
